@@ -1,0 +1,2218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EnglishFlow — Intermediate B1</title>
+<style>
+  :root{
+    --ink:#1d3557; --paper:#faf8f0; --card:#fffdf6;
+    --green:#2bb673; --red:#e63946; --blue:#1e88c7;
+    --orange:#f08a24; --line:#e3e0d4; --muted:#6b7280;
+    --shadow:0 18px 40px -18px rgba(29,53,87,0.45);
+  }
+  html[data-theme="dark"]{
+    --ink:#e8eef5; --paper:#0f1722; --card:#18222f;
+    --line:#2a3744; --muted:#9aa7b4;
+    --shadow:0 18px 40px -18px rgba(0,0,0,0.6);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--paper);color:var(--ink);
+    -webkit-font-smoothing:antialiased;transition:background .3s,color .3s;}
+  .wrap{max-width:1100px;margin:0 auto;}
+  a{color:inherit;}
+
+  header{background:var(--ink);color:var(--paper);padding:22px clamp(18px,4vw,40px);
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+  html[data-theme="dark"] header{background:#0a0f16;color:var(--ink);}
+  .brand .eyebrow{font-size:12px;letter-spacing:.35em;opacity:.6;text-transform:uppercase;}
+  .brand h1{font-size:clamp(24px,5vw,32px);letter-spacing:-.03em;font-weight:800;margin-top:2px;}
+  .brand h1 span{color:var(--green);}
+  .head-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .stat{text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+    border-radius:14px;padding:8px 14px;min-width:74px;}
+  html[data-theme="dark"] .stat{background:rgba(255,255,255,.04);}
+  .stat .n{font-size:20px;font-weight:800;}
+  .stat .l{font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.6;}
+  .theme-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:inherit;
+    width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:18px;}
+
+  .view{display:none;} .view.active{display:block;}
+
+  /* INTRO / HERO */
+  .hero{padding:clamp(28px,5vw,52px) clamp(18px,4vw,40px) 8px;}
+  .hero .kick{color:var(--green);font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:13px;}
+  .hero h2{font-size:clamp(28px,6vw,46px);letter-spacing:-.03em;line-height:1.05;margin:10px 0 14px;max-width:760px;}
+  .hero p{font-size:17px;line-height:1.6;color:var(--muted);max-width:620px;}
+  .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;
+    padding:26px clamp(18px,4vw,40px) 6px;}
+  .how .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;}
+  .how .step .num{width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;margin-bottom:10px;}
+  .how .step h4{font-size:16px;margin-bottom:4px;}
+  .how .step p{font-size:13.5px;color:var(--muted);line-height:1.5;}
+
+  /* SEARCH */
+  .toolbar{padding:24px clamp(18px,4vw,40px) 0;display:flex;justify-content:space-between;
+    align-items:center;gap:16px;flex-wrap:wrap;}
+  .toolbar h3{font-size:14px;letter-spacing:.2em;text-transform:uppercase;opacity:.5;}
+  .search{position:relative;}
+  .search input{font-family:inherit;font-size:14px;padding:10px 16px 10px 38px;border-radius:30px;
+    border:2px solid var(--line);background:var(--card);color:var(--ink);width:min(280px,70vw);}
+  .search input:focus{outline:none;border-color:var(--green);}
+  .search .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.45;}
+
+  /* HOME GRID */
+  .home{padding:18px clamp(18px,4vw,40px) 40px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;}
+  .unit-card{background:var(--card);border-radius:18px;overflow:hidden;cursor:pointer;
+    box-shadow:var(--shadow);border:1px solid var(--line);position:relative;
+    transition:transform .25s,box-shadow .25s;}
+  .unit-card:hover{transform:translateY(-5px);box-shadow:0 26px 50px -18px rgba(29,53,87,.5);}
+  .unit-card.hidden{display:none;}
+  .unit-card .bar{height:8px;}
+  .unit-card .body{padding:20px 22px 22px;}
+  .unit-card .uid{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;}
+  .unit-card h3{font-size:23px;letter-spacing:-.02em;margin:6px 0 10px;}
+  .unit-card .lessons{font-size:13.5px;color:var(--muted);line-height:1.55;}
+  .unit-card .meter{height:6px;background:var(--line);border-radius:6px;margin-top:16px;overflow:hidden;}
+  .unit-card .meter i{display:block;height:100%;width:0;transition:width .4s;}
+  .unit-card .meter-lbl{font-size:11px;color:var(--muted);margin-top:6px;}
+  .unit-card .tick{position:absolute;top:14px;right:16px;font-size:18px;color:#fff;
+    background:var(--green);width:26px;height:26px;border-radius:50%;display:none;
+    align-items:center;justify-content:center;}
+  .unit-card.complete .tick{display:flex;}
+  .empty{padding:40px;text-align:center;color:var(--muted);font-style:italic;display:none;}
+
+  /* ACHIEVEMENTS strip */
+  .ach-strip{padding:6px clamp(18px,4vw,40px) 0;display:flex;gap:10px;flex-wrap:wrap;}
+  .ach{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);
+    border-radius:30px;padding:7px 14px;font-size:13px;opacity:.4;transition:opacity .3s;}
+  .ach.earned{opacity:1;border-color:var(--green);}
+  .ach .emo{font-size:16px;}
+
+  /* daily suggestion */
+  .daily{margin:0 clamp(18px,4vw,40px);background:linear-gradient(100deg,var(--green),#1f9e63);
+    color:#fff;border-radius:16px;padding:18px 22px;display:flex;justify-content:space-between;
+    align-items:center;gap:16px;flex-wrap:wrap;box-shadow:var(--shadow);}
+  .daily .d-lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.8;}
+  .daily .d-title{font-size:20px;font-weight:800;margin-top:2px;}
+  .daily button{background:#fff;color:var(--green);border:none;border-radius:30px;padding:11px 22px;
+    font-weight:800;font-family:inherit;cursor:pointer;font-size:14px;white-space:nowrap;}
+
+  /* LESSON */
+  .backbar{padding:18px clamp(18px,4vw,40px) 0;}
+  .back{background:none;border:none;color:var(--ink);font-family:inherit;font-size:15px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:6px;opacity:.7;}
+  .back:hover{opacity:1;}
+  .lesson-head{padding:14px clamp(18px,4vw,40px) 0;}
+  .lesson-head .badge{display:inline-block;color:#fff;padding:3px 12px;border-radius:6px;
+    font-size:11px;font-weight:800;letter-spacing:.12em;font-family:inherit;}
+  .lesson-head h2{font-size:clamp(24px,4vw,32px);letter-spacing:-.02em;margin-top:10px;}
+  .sublessons{padding:14px clamp(18px,4vw,40px) 0;display:flex;gap:10px;flex-wrap:wrap;}
+  .sub-btn{padding:8px 16px;border-radius:30px;border:2px solid var(--ink);background:transparent;
+    color:var(--ink);font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;}
+  .sub-btn.on{background:var(--ink);color:var(--paper);}
+
+  .tabs{padding:20px clamp(18px,4vw,40px) 0;display:flex;gap:4px;border-bottom:1px solid var(--line);
+    flex-wrap:wrap;overflow-x:auto;}
+  .tab{padding:11px 15px;border:none;background:none;cursor:pointer;font-family:inherit;
+    border-bottom:3px solid transparent;text-align:left;white-space:nowrap;}
+  .tab .t{font-weight:800;font-size:15px;color:var(--ink);}
+  .tab .s{font-size:11px;color:var(--muted);}
+  .tab.on{border-bottom-color:var(--ink);}
+  .tab.doned .t::after{content:" ✓";color:var(--green);}
+
+  main.content{padding:30px clamp(18px,4vw,40px) 70px;max-width:780px;margin:0 auto;}
+
+  /* flashcard */
+  .fc-wrap{perspective:1200px;width:100%;max-width:430px;height:230px;margin:0 auto;cursor:pointer;}
+  .fc-inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;}
+  .fc-wrap.flip .fc-inner{transform:rotateY(180deg);}
+  .fc-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;display:flex;
+    flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;box-shadow:var(--shadow);}
+  .fc-front{background:var(--card);border:2px solid var(--ink);}
+  .fc-front .w{font-size:34px;font-weight:800;letter-spacing:-.02em;}
+  .fc-front .hint{margin-top:14px;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.15em;}
+  .fc-back{background:var(--ink);color:var(--paper);transform:rotateY(180deg);}
+  html[data-theme="dark"] .fc-back{background:#0a0f16;}
+  .fc-back .pos{font-size:13px;opacity:.6;text-transform:uppercase;letter-spacing:.15em;}
+  .fc-back .ex{margin-top:14px;font-style:italic;opacity:.9;font-size:15px;line-height:1.5;}
+  .fc-nav{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:24px;}
+  .navbtn{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:transparent;
+    color:var(--ink);font-size:24px;cursor:pointer;line-height:1;}
+  .counter{font-weight:700;font-variant-numeric:tabular-nums;}
+  .listen-mini{margin:10px auto 0;display:block;font-size:13px;color:var(--muted);cursor:pointer;
+    background:none;border:none;font-family:inherit;}
+
+  /* word match game */
+  .game-intro{font-size:14px;color:var(--muted);margin-bottom:18px;text-align:center;}
+  .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px;margin:0 auto;}
+  .match-col{display:flex;flex-direction:column;gap:10px;}
+  .match-item{padding:13px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);
+    cursor:pointer;font-size:14.5px;text-align:center;font-family:inherit;color:var(--ink);transition:all .15s;}
+  .match-item.sel{border-color:var(--blue);background:#e7f1f9;}
+  html[data-theme="dark"] .match-item.sel{background:#1d3242;}
+  .match-item.matched{border-color:var(--green);background:#e3f5ea;color:var(--green);cursor:default;opacity:.7;}
+  html[data-theme="dark"] .match-item.matched{background:#15301f;}
+  .match-item.miss{border-color:var(--red);animation:shake .3s;}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  .game-status{text-align:center;margin-top:20px;font-weight:700;}
+
+  /* grammar / quiz */
+  .rule{background:rgba(43,182,115,.12);border-left:4px solid var(--green);padding:16px 20px;
+    border-radius:10px;font-size:15px;line-height:1.65;margin-bottom:28px;}
+  .rule b{color:var(--green);}
+  .q{margin-bottom:22px;}
+  .q .qt{font-weight:700;margin-bottom:12px;}
+  .opts{display:flex;flex-direction:column;gap:8px;}
+  .opt{text-align:left;padding:11px 16px;border-radius:10px;border:2px solid var(--line);
+    background:var(--card);color:var(--ink);cursor:pointer;font-size:14.5px;font-family:inherit;}
+  .opt.correct{background:rgba(43,182,115,.18);border-color:var(--green);}
+  .opt.wrong{background:rgba(230,57,70,.15);border-color:var(--red);}
+  .opt:disabled{cursor:default;}
+  .explain{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--muted);
+    background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:10px 14px;display:none;}
+  .explain.show{display:block;}
+  .explain b{color:var(--ink);}
+  .score{margin-top:8px;padding:14px 18px;border-radius:12px;background:var(--ink);color:var(--paper);
+    font-weight:700;text-align:center;}
+  html[data-theme="dark"] .score{background:#0a0f16;}
+
+  /* pron */
+  .pron-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;}
+  .pron{text-align:left;padding:16px 18px;border-radius:14px;border:2px solid var(--ink);
+    background:var(--card);color:var(--ink);cursor:pointer;transition:all .2s;font-family:inherit;}
+  .pron.on{background:var(--ink);color:var(--paper);}
+  .pron .pw{font-weight:800;font-size:18px;}
+  .pron .ps{margin-top:6px;font-size:13px;opacity:.75;}
+  .pron .pc{margin-top:2px;font-size:12px;opacity:.55;}
+
+  /* reading */
+  .passage{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);
+    border-radius:12px;padding:22px 24px;margin-bottom:30px;}
+  .passage-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:12px;}
+  .passage-title{font-size:21px;letter-spacing:-.01em;}
+  .passage-body{font-size:16px;line-height:1.8;}
+  .read-aloud,.listen-play,.script-toggle{font-family:inherit;cursor:pointer;}
+  .read-aloud{background:var(--blue);color:#fff;border:none;border-radius:30px;padding:8px 16px;
+    font-size:13px;font-weight:700;white-space:nowrap;}
+  .comp-head{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:18px;}
+
+  /* listening */
+  .listen-box{background:rgba(30,136,199,.1);border:1px solid rgba(30,136,199,.3);border-radius:14px;
+    padding:26px 24px;margin-bottom:30px;text-align:center;}
+  .listen-intro{font-size:16px;margin-bottom:18px;}
+  .listen-play{background:var(--blue);color:#fff;border:none;border-radius:40px;padding:14px 30px;
+    font-size:17px;font-weight:800;}
+  .listen-note{font-size:12.5px;color:var(--muted);margin-top:12px;font-style:italic;}
+  .script-toggle{display:block;margin:16px auto 0;background:none;border:none;color:var(--blue);
+    text-decoration:underline;font-size:13px;}
+  .script-box{display:none;margin-top:14px;text-align:left;font-style:italic;background:var(--card);
+    border-radius:10px;padding:14px 16px;line-height:1.7;font-size:14.5px;}
+  .script-box.show{display:block;}
+
+  /* phrases */
+  .phrase-list{display:flex;flex-direction:column;gap:10px;max-width:560px;margin:0 auto;}
+  .phrase{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;
+    padding:14px 18px;border-radius:12px;border:2px solid var(--line);background:var(--card);
+    color:var(--ink);cursor:pointer;font-family:inherit;font-size:15.5px;transition:all .15s;}
+  .phrase:hover{border-color:var(--orange);}
+  .phrase-spk{opacity:.5;font-size:15px;}
+
+  /* speaking */
+  .disc-list{display:flex;flex-direction:column;gap:10px;margin-bottom:26px;}
+  .disc{display:flex;align-items:flex-start;gap:12px;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:14px 16px;font-size:15.5px;line-height:1.5;}
+  .disc-n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--orange);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;}
+  .roleplay{background:rgba(240,138,36,.12);border:1px solid rgba(240,138,36,.4);border-radius:14px;
+    padding:18px 20px;}
+  .roleplay p{font-size:15.5px;line-height:1.6;margin-top:6px;}
+  .rp-tag{font-weight:800;color:var(--orange);font-size:14px;}
+
+  /* writing */
+  .task-box{background:rgba(30,136,199,.1);border-left:4px solid var(--blue);border-radius:12px;
+    padding:18px 22px;margin-bottom:28px;}
+  .task-box p{font-size:16px;line-height:1.6;margin-top:6px;}
+  .task-tag{font-weight:800;color:var(--blue);font-size:14px;}
+  .model-toggle-wrap{margin-top:26px;}
+  .model-toggle{width:100%;padding:13px;border-radius:12px;border:2px dashed var(--line);
+    background:var(--card);color:var(--ink);font-family:inherit;font-weight:700;cursor:pointer;font-size:14.5px;}
+  .model-box{display:none;margin-top:14px;background:var(--card);border:1px solid var(--line);
+    border-left:4px solid var(--green);border-radius:12px;padding:18px 20px;}
+  .model-box.show{display:block;}
+  .model-box p{font-size:15.5px;line-height:1.75;margin-top:6px;}
+  .model-tag{font-weight:800;color:var(--green);font-size:13px;text-transform:uppercase;letter-spacing:.1em;}
+
+  /* grammar bank */
+  .bank-title{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-bottom:20px;color:var(--ink);}
+  .bank-sec{margin-bottom:22px;}
+  .bank-label{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-weight:700;}
+  .bank-sec p{font-size:15px;line-height:1.65;}
+  .bank-list{list-style:none;display:flex;flex-direction:column;gap:10px;}
+  .bank-list li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;
+    font-size:14.5px;line-height:1.6;}
+  .bank-list li b{color:var(--green);}
+  .bank-examples{display:flex;flex-direction:column;gap:8px;}
+  .bank-ex{text-align:left;background:rgba(43,182,115,.1);border:1px solid rgba(43,182,115,.3);
+    border-radius:10px;padding:11px 15px;font-size:14.5px;cursor:pointer;font-family:inherit;color:var(--ink);
+    display:flex;justify-content:space-between;align-items:center;font-style:italic;}
+  .bank-mistake{background:rgba(230,57,70,.08);border:1px solid rgba(230,57,70,.3);border-radius:12px;
+    padding:16px 18px;}
+  .bank-mistake p{font-size:14.5px;line-height:1.6;}
+  .test-btn{border-color:var(--orange)!important;color:var(--orange)!important;font-weight:800;}
+  .test-btn:hover{background:rgba(240,138,36,.1);}
+  .retry-btn{margin-top:12px;background:var(--paper);color:var(--ink);border:none;border-radius:30px;
+    padding:9px 20px;font-family:inherit;font-weight:700;cursor:pointer;font-size:13px;}
+
+  .complete-btn{margin-top:34px;display:block;width:100%;padding:15px;border-radius:14px;border:none;
+    background:var(--green);color:#fff;font-weight:800;font-size:16px;cursor:pointer;font-family:inherit;}
+  .complete-btn.done{background:var(--ink);opacity:.55;cursor:default;}
+  html[data-theme="dark"] .complete-btn.done{background:#0a0f16;}
+
+  /* toast */
+  .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(120px);
+    background:var(--ink);color:var(--paper);padding:14px 22px;border-radius:40px;font-weight:700;
+    box-shadow:var(--shadow);transition:transform .4s;z-index:99;display:flex;align-items:center;gap:10px;}
+  html[data-theme="dark"] .toast{background:#0a0f16;border:1px solid var(--line);}
+  .toast.show{transform:translateX(-50%) translateY(0);}
+
+  footer{text-align:center;padding:0 26px 40px;font-size:12px;color:var(--muted);}
+  .legal{max-width:680px;margin:0 auto;line-height:1.6;}
+  .reset-link{background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;
+    font-family:inherit;font-size:12px;margin-top:10px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="eyebrow">Intermediate · B1 · Immersion</div>
+    <h1>English<span>Flow</span></h1>
+  </div>
+  <div class="head-right">
+    <div class="stat"><div class="n" id="stStreak">0</div><div class="l">Day streak</div></div>
+    <div class="stat"><div class="n"><span id="stDone">0</span>/<span id="stTotal">0</span></div><div class="l">Lessons</div></div>
+    <div class="stat"><div class="n" id="stPct">0%</div><div class="l">Complete</div></div>
+    <button class="theme-btn" id="themeBtn" title="Toggle theme">🌙</button>
+  </div>
+</header>
+
+<!-- HOME -->
+<section class="view active" id="home">
+  <div class="wrap">
+    <div class="hero">
+      <div class="kick">Learn English, step by step</div>
+      <h2>An interactive course that grows with you.</h2>
+      <p>Ten units, twenty lessons. Each lesson has vocabulary flashcards, a word game, grammar with explanations, pronunciation practice, and original reading & listening texts. Your progress is saved automatically.</p>
+    </div>
+    <div class="how">
+      <div class="step"><div class="num">1</div><h4>Pick a unit</h4><p>Tap any unit card to open its lessons.</p></div>
+      <div class="step"><div class="num">2</div><h4>Work through the tabs</h4><p>Vocabulary, grammar, pronunciation, reading, listening.</p></div>
+      <div class="step"><div class="num">3</div><h4>Mark it complete</h4><p>Build your streak and unlock achievements.</p></div>
+    </div>
+
+    <div class="daily" id="dailyBox" style="margin-top:26px;">
+      <div>
+        <div class="d-lbl">Suggested for today</div>
+        <div class="d-title" id="dailyTitle">—</div>
+      </div>
+      <button id="dailyBtn">Start lesson →</button>
+    </div>
+
+    <div class="ach-strip" id="achStrip"></div>
+
+    <div class="toolbar">
+      <h3>All units</h3>
+      <div class="search">
+        <span class="ico">🔍</span>
+        <input id="searchInput" placeholder="Search topics, grammar, words…" oninput="filterUnits(this.value)">
+      </div>
+    </div>
+    <div class="home">
+      <div class="grid" id="unitGrid"></div>
+      <div class="empty" id="emptyMsg">No units match your search.</div>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON -->
+<section class="view" id="lesson">
+  <div class="wrap">
+    <div class="backbar"><button class="back" onclick="goHome()">‹ All units</button></div>
+    <div class="lesson-head"><span class="badge" id="lhBadge"></span><h2 id="lhTitle"></h2></div>
+    <div class="sublessons" id="subBtns"></div>
+    <div class="tabs" id="tabBtns"></div>
+    <main class="content" id="lessonContent"></main>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+  <div class="legal">
+    The 10-unit structure mirrors the English File Intermediate syllabus, but every word, example,
+    exercise, story and explanation here is original and not copied from the book. Use the textbook
+    alongside this site for the best results.
+  </div>
+  <button class="reset-link" onclick="resetProgress()">Reset my progress</button>
+</footer>
+
+<script>
+const COLORS=["#2bb673","#e63946","#1e88c7","#f08a24","#2bb673","#e63946","#1e88c7","#f08a24","#2bb673","#e63946"];
+
+const UNITS=[
+ {id:1,title:"Everyday Life",lessons:[
+   {id:"1A",name:"How We Eat",vocabTopic:"Food & cooking",grammarTopic:"Present simple & continuous",pronTopic:"Short & long vowels",
+    vocab:[
+     {w:"to simmer",d:"verb",ex:"Let the sauce simmer gently for ten minutes."},
+     {w:"leftovers",d:"noun",ex:"We turned last night's leftovers into a salad."},
+     {w:"to crave",d:"verb",ex:"I always crave something salty in the evening."},
+     {w:"ripe",d:"adjective",ex:"Wait until the avocados are perfectly ripe."},
+     {w:"to chop",d:"verb",ex:"Chop the onions as finely as you can."},
+     {w:"bland",d:"adjective",ex:"The soup tasted bland, so I added more pepper."}],
+    rule:"Use <b>present simple</b> for habits and permanent facts (<i>I cook every Sunday</i>). Use <b>present continuous</b> for actions happening now or temporarily (<i>I'm cooking right now</i>). State verbs like <i>want, know, love</i> rarely take the continuous.",
+    quiz:[
+     {q:"She usually ___ coffee, but this morning she ___ tea.",o:["drinks / is drinking","is drinking / drinks","drink / drinks"],a:0,why:"The first verb is a habit (usually), so present simple; the second is happening today, so present continuous."},
+     {q:"Be quiet — the children ___ in the kitchen.",o:["cook","are cooking","cooks"],a:1,why:"An action happening right now after 'Listen!' takes the present continuous."},
+     {q:"Olive oil ___ at a lower temperature than butter.",o:["is burning","burns","burn"],a:1,why:"A scientific/general fact always takes the present simple."}],
+    pron:[{w:"ship",s:"/ɪ/ short",c:"vs sheep"},{w:"sheep",s:"/iː/ long",c:"vs ship"},
+          {w:"full",s:"/ʊ/ short",c:"vs fool"},{w:"fool",s:"/uː/ long",c:"vs full"}]},
+   {id:"1B",name:"Happy Families?",vocabTopic:"Family & personality",grammarTopic:"Future forms",pronTopic:"Sentence stress",
+    vocab:[
+     {w:"supportive",d:"adjective",ex:"My family has always been very supportive."},
+     {w:"stubborn",d:"adjective",ex:"He's too stubborn to ask anyone for help."},
+     {w:"easy-going",d:"adjective",ex:"Our teacher is calm and easy-going."},
+     {w:"to take after",d:"phrasal verb",ex:"Everyone says I take after my grandfather."},
+     {w:"sibling",d:"noun",ex:"She's the youngest of four siblings."},
+     {w:"to get on with",d:"phrasal verb",ex:"I get on really well with my cousins."}],
+    rule:"<b>be going to</b> = plans and intentions (<i>I'm going to call her tonight</i>). <b>will</b> = instant decisions and predictions (<i>I think it'll be fine</i>). <b>Present continuous</b> = fixed arrangements (<i>We're meeting at eight</i>).",
+    quiz:[
+     {q:"Look at the sky! It ___ snow soon.",o:["will","is going to","snows"],a:1,why:"Visible evidence ('clouds') points to a prediction with 'be going to'."},
+     {q:"— The doorbell's ringing. — Don't worry, I ___ get it.",o:["will","am going to","get"],a:0,why:"A decision made at the moment of speaking uses 'will'."},
+     {q:"We ___ my parents on Sunday — it's all arranged.",o:["will see","are seeing","see"],a:1,why:"A fixed arrangement ('it's arranged') uses the present continuous."}],
+    pron:[{w:"I'd LOVE to come",s:"stress: LOVE",c:"enthusiasm"},{w:"I CAN'T make it",s:"stress: CAN'T",c:"regret"}]}
+ ]},
+
+ {id:2,title:"Money & Change",lessons:[
+   {id:"2A",name:"Spend or Save?",vocabTopic:"Money",grammarTopic:"Present perfect & past simple",pronTopic:"The letters o and or",
+    vocab:[
+     {w:"to afford",d:"verb",ex:"We can't afford a holiday this year."},
+     {w:"broke",d:"adjective (informal)",ex:"I'm totally broke until I get paid."},
+     {w:"to save up",d:"phrasal verb",ex:"She's saving up for a new laptop."},
+     {w:"a bargain",d:"noun",ex:"These shoes were a real bargain."},
+     {w:"to owe",d:"verb",ex:"I still owe my brother some money."},
+     {w:"an expense",d:"noun",ex:"Rent is by far my biggest expense."}],
+    rule:"<b>Present perfect</b> connects past to now — no specific time (<i>I've lost my card</i>, so I can't pay). <b>Past simple</b> = finished action at a definite time (<i>I lost it yesterday</i>).",
+    quiz:[
+     {q:"I ___ my wallet, so I can't buy anything now.",o:["lost","have lost","was losing"],a:1,why:"The result matters now and no time is given, so present perfect."},
+     {q:"They ___ that house three years ago.",o:["have bought","bought","buy"],a:1,why:"A finished action with a definite past time ('three years ago') takes past simple."},
+     {q:"___ you ever ___ money from a friend?",o:["Did / borrow","Have / borrowed","Do / borrow"],a:1,why:"'ever' with a life-experience question uses the present perfect."}],
+    pron:[{w:"money",s:"/ʌ/ like 'a'",c:"not 'mo-ney'"},{w:"more",s:"/ɔː/ long o",c:"vs mother"},{w:"work",s:"/ɜː/ 'wurk'",c:"not 'vork'"}]},
+   {id:"2B",name:"Life-changing",vocabTopic:"Strong adjectives",grammarTopic:"Present perfect continuous",pronTopic:"Sentence stress",
+    vocab:[
+     {w:"exhausted",d:"adjective",ex:"I was exhausted after the long flight."},
+     {w:"thrilled",d:"adjective",ex:"They were thrilled to win first prize."},
+     {w:"freezing",d:"adjective",ex:"Shut the door — it's freezing in here!"},
+     {w:"starving",d:"adjective",ex:"Let's order now, I'm starving."},
+     {w:"furious",d:"adjective",ex:"She was furious about the cancelled flight."},
+     {w:"tiny",d:"adjective",ex:"They live in a tiny but cosy flat."}],
+    rule:"<b>Present perfect continuous</b> stresses the <i>duration</i> of an action that started in the past and is still going (<i>I've been studying for three hours</i>). Compare with present perfect, which stresses the result.",
+    quiz:[
+     {q:"He's out of breath because he ___ .",o:["has run","has been running","ran"],a:1,why:"Being out of breath now is the result of an ongoing past activity — present perfect continuous."},
+     {q:"How long ___ you ___ here?",o:["have / been waiting","did / wait","are / waiting"],a:0,why:"'How long' about an activity continuing to now uses present perfect continuous."},
+     {q:"The ground is wet — it ___ all morning.",o:["has been raining","rained","rains"],a:0,why:"Wet ground shows a recent, continuous action — present perfect continuous."}],
+    pron:[{w:"I'm ABSOLUTELY shattered",s:"stress: ABSOLUTELY",c:"intensifier"}]}
+ ]},
+
+ {id:3,title:"People & Places",lessons:[
+   {id:"3A",name:"Who Got There First?",vocabTopic:"Transport",grammarTopic:"Comparatives & superlatives",pronTopic:"Linking sounds",
+    vocab:[
+     {w:"a commute",d:"noun",ex:"My commute takes nearly an hour each way."},
+     {w:"to set off",d:"phrasal verb",ex:"We set off before sunrise to beat the traffic."},
+     {w:"a fare",d:"noun",ex:"The bus fare went up again this year."},
+     {w:"a detour",d:"noun",ex:"We took a detour to avoid the roadworks."},
+     {w:"to get stuck",d:"phrase",ex:"I got stuck in traffic for two hours."},
+     {w:"a shortcut",d:"noun",ex:"There's a handy shortcut through the park."}],
+    rule:"Short adjectives: add <b>-er / -est</b> (<i>faster, fastest</i>). Long adjectives: use <b>more / the most</b> (<i>more comfortable</i>). Irregulars: <i>good → better → best</i>, <i>bad → worse → worst</i>.",
+    quiz:[
+     {q:"The train is ___ than the bus.",o:["more fast","faster","fastest"],a:1,why:"'Faster' is the comparative of the short adjective 'fast'."},
+     {q:"This is ___ route in the whole city.",o:["the most busy","busiest","the busiest"],a:2,why:"A superlative needs 'the' + -est: 'the busiest'."},
+     {q:"Cycling is ___ for short trips.",o:["the better","better","best"],a:1,why:"Comparing two things uses the comparative 'better'."}],
+    pron:[{w:"an apple",s:"link: 'a-napple'",c:"consonant→vowel"},{w:"far away",s:"link: 'fa-raway'",c:"r-linking"}]},
+   {id:"3B",name:"Challenging Stereotypes",vocabTopic:"Collocations",grammarTopic:"Articles: a/an, the, no article",pronTopic:"Two ways to say 'the'",
+    vocab:[
+     {w:"to assume",d:"verb",ex:"People often assume she's the manager."},
+     {w:"a misconception",d:"noun",ex:"That's a common misconception about cats."},
+     {w:"to challenge",d:"verb",ex:"The study challenges old ideas about ageing."},
+     {w:"widespread",d:"adjective",ex:"The belief is widespread but completely false."},
+     {w:"to generalize",d:"verb",ex:"It's unfair to generalize about a whole country."},
+     {w:"genuine",d:"adjective",ex:"She showed genuine interest in the topic."}],
+    rule:"Use <b>a/an</b> for one non-specific thing (<i>a dog</i>). Use <b>the</b> for something specific or already known (<i>the dog over there</i>). Use <b>no article</b> for things in general, plural or uncountable (<i>Dogs are loyal</i>).",
+    quiz:[
+     {q:"I saw ___ interesting documentary last night.",o:["a","an","the"],a:1,why:"'Interesting' starts with a vowel sound, so we use 'an'."},
+     {q:"___ honesty is the most important quality.",o:["A","The","—"],a:2,why:"Abstract nouns in general (honesty) take no article."},
+     {q:"Can you pass me ___ salt, please?",o:["a","the","—"],a:1,why:"'the salt' is specific — the salt on this table."}],
+    pron:[{w:"the apple",s:"/ðiː/ before vowel",c:"'thee apple'"},{w:"the book",s:"/ðə/ before consonant",c:"'thuh book'"}]}
+ ]},
+
+ {id:4,title:"Manners & Ability",lessons:[
+   {id:"4A",name:"Modern Manners",vocabTopic:"Phone language",grammarTopic:"Obligation: have to, must, should",pronTopic:"Silent consonants",
+    vocab:[
+     {w:"to hang up",d:"phrasal verb",ex:"She hung up before I could explain."},
+     {w:"on mute",d:"phrase",ex:"Sorry, I was on mute — could you repeat that?"},
+     {w:"to text",d:"verb",ex:"I'll text you the address later."},
+     {w:"a notification",d:"noun",ex:"I switched off notifications to focus."},
+     {w:"to scroll",d:"verb",ex:"He scrolls through his phone at dinner."},
+     {w:"rude",d:"adjective",ex:"It's rude to take calls during a meeting."}],
+    rule:"<b>have to / must</b> = strong obligation (<i>You must wear a seatbelt</i>). <b>should</b> = advice or recommendation (<i>You should call her back</i>). <b>don't have to</b> = no obligation (<i>You don't have to come</i>).",
+    quiz:[
+     {q:"You ___ silence your phone in the cinema.",o:["should","don't have to","might"],a:0,why:"Advice/recommendation uses 'should'."},
+     {q:"It's a holiday, so we ___ work tomorrow.",o:["must","don't have to","have to"],a:1,why:"No obligation is expressed with 'don't have to'."},
+     {q:"You ___ be quiet here — it's a library.",o:["must","shouldn't","don't have to"],a:0,why:"A strong rule in a library uses 'must'."}],
+    pron:[{w:"listen",s:"silent t",c:"'li-sen'"},{w:"could",s:"silent l",c:"'kud'"},{w:"honest",s:"silent h",c:"'on-est'"}]},
+   {id:"4B",name:"Yes, We Can!",vocabTopic:"-ed / -ing adjectives",grammarTopic:"Ability: can, could, be able to",pronTopic:"Sentence stress",
+    vocab:[
+     {w:"bored / boring",d:"adjective pair",ex:"I was bored because the film was boring."},
+     {w:"excited / exciting",d:"adjective pair",ex:"We were excited — it was an exciting match."},
+     {w:"confused / confusing",d:"adjective pair",ex:"I felt confused by the confusing rules."},
+     {w:"to manage",d:"verb",ex:"She managed to finish on time."},
+     {w:"to give up",d:"phrasal verb",ex:"Don't give up — you're almost there."},
+     {w:"capable",d:"adjective",ex:"He's perfectly capable of doing it alone."}],
+    rule:"<b>can</b> = present ability. <b>could</b> = past general ability (<i>I could swim at five</i>). <b>was able to</b> = managed a specific action (<i>I was able to fix it</i>). Future: <b>will be able to</b>.",
+    quiz:[
+     {q:"When I was young I ___ run very fast.",o:["can","could","am able"],a:1,why:"Past general ability uses 'could'."},
+     {q:"After the course, you ___ speak confidently.",o:["can","could","will be able to"],a:2,why:"Future ability uses 'will be able to'."},
+     {q:"It was hard, but she ___ solve it.",o:["could","was able to","can"],a:1,why:"A specific achievement ('managed it') uses 'was able to'."}],
+    pron:[{w:"I CAN do it",s:"weak 'can' /kən/",c:"unstressed"},{w:"Yes, I CAN!",s:"strong 'can' /kæn/",c:"stressed"}]}
+ ]},
+
+ {id:5,title:"Sport & Friendship",lessons:[
+   {id:"5A",name:"Good Sports",vocabTopic:"Sport",grammarTopic:"Past tenses: simple, continuous, perfect",pronTopic:"/ɔː/ and /ɜː/",
+    vocab:[
+     {w:"to take up",d:"phrasal verb",ex:"I took up tennis last summer."},
+     {w:"to work out",d:"phrasal verb",ex:"He works out three times a week."},
+     {w:"a draw",d:"noun",ex:"The match ended in a two-all draw."},
+     {w:"an opponent",d:"noun",ex:"Her opponent was much taller."},
+     {w:"to beat",d:"verb",ex:"We beat them in the final."},
+     {w:"keen on",d:"phrase",ex:"I'm really keen on swimming."}],
+    rule:"<b>Past continuous</b> sets the scene (<i>I was running</i>) when a <b>past simple</b> action interrupts (<i>when I fell</i>). <b>Past perfect</b> shows an earlier past (<i>The game had already started when we arrived</i>).",
+    quiz:[
+     {q:"I ___ when it suddenly ___ to rain.",o:["was running / started","ran / was starting","ran / started"],a:0,why:"A longer background action ('was running') is interrupted by a sudden one ('started')."},
+     {q:"By the time we arrived, the match ___ .",o:["finished","had finished","was finishing"],a:1,why:"An action completed before another past moment uses the past perfect."},
+     {q:"While she ___ , the phone rang.",o:["trained","was training","had trained"],a:1,why:"An ongoing background action uses the past continuous."}],
+    pron:[{w:"sport",s:"/ɔː/ long o",c:"vs shirt"},{w:"shirt",s:"/ɜː/ 'er'",c:"vs sport"}]},
+   {id:"5B",name:"Best Friends Forever",vocabTopic:"Relationships",grammarTopic:"used to & habits",pronTopic:"The letter s",
+    vocab:[
+     {w:"to fall out",d:"phrasal verb",ex:"We fell out over something silly."},
+     {w:"to make up",d:"phrasal verb",ex:"They argued but soon made up."},
+     {w:"loyal",d:"adjective",ex:"A loyal friend always has your back."},
+     {w:"to trust",d:"verb",ex:"I trust her completely."},
+     {w:"to get to know",d:"phrase",ex:"It takes time to get to know someone."},
+     {w:"close",d:"adjective",ex:"We've been close since school."}],
+    rule:"<b>used to</b> = past habits or states that are no longer true (<i>I used to walk to school</i>). For present habits use <b>usually</b> + present simple. Don't confuse with <b>be used to</b> (= be accustomed to).",
+    quiz:[
+     {q:"We ___ play together every weekend as kids.",o:["use to","used to","are used to"],a:1,why:"A past habit no longer true uses 'used to'."},
+     {q:"___ you ___ live near here?",o:["Did / used to","Did / use to","Do / use to"],a:1,why:"In questions the base form returns: 'Did you use to…'."},
+     {q:"She ___ enjoy parties, but now she prefers staying in.",o:["uses to","used to","is used to"],a:1,why:"A past state that has changed uses 'used to'."}],
+    pron:[{w:"dogs",s:"/z/ sound",c:"voiced"},{w:"cats",s:"/s/ sound",c:"voiceless"},{w:"houses",s:"/ɪz/ sound",c:"extra syllable"}]}
+ ]},
+
+ {id:6,title:"Cinema & Senses",lessons:[
+   {id:"6A",name:"Extra Information",vocabTopic:"Cinema",grammarTopic:"The passive (all tenses)",pronTopic:"Past participles",
+    vocab:[
+     {w:"a plot",d:"noun",ex:"The plot was full of clever twists."},
+     {w:"to be set in",d:"phrase",ex:"The film is set in 1920s Paris."},
+     {w:"a scene",d:"noun",ex:"The opening scene is unforgettable."},
+     {w:"a sequel",d:"noun",ex:"The sequel wasn't as good as the original."},
+     {w:"a cast",d:"noun",ex:"The cast included several unknown actors."},
+     {w:"gripping",d:"adjective",ex:"It's a gripping thriller from start to finish."}],
+    rule:"Form the <b>passive</b> with <i>be</i> + past participle, when the action matters more than who did it (<i>The film was directed in 2019</i>). The doer can be added with <i>by</i> (<i>directed by her</i>).",
+    quiz:[
+     {q:"The movie ___ in three different countries.",o:["filmed","was filmed","films"],a:1,why:"A finished passive action in the past: was + past participle."},
+     {q:"A sequel ___ at the moment.",o:["is being made","is making","makes"],a:0,why:"An action in progress now in the passive: is being + past participle."},
+     {q:"This film ___ by millions already.",o:["has seen","has been seen","is seen"],a:1,why:"A passive with present-perfect meaning: has been + past participle."}],
+    pron:[{w:"directed",s:"/ɪd/ ending",c:"extra syllable"},{w:"filmed",s:"/d/ ending",c:"voiced"},{w:"watched",s:"/t/ ending",c:"voiceless"}]},
+   {id:"6B",name:"In the Picture",vocabTopic:"The body",grammarTopic:"Modals of deduction",pronTopic:"Diphthongs",
+    vocab:[
+     {w:"to frown",d:"verb",ex:"She frowned at the confusing question."},
+     {w:"to nod",d:"verb",ex:"He nodded to show he agreed."},
+     {w:"to stare",d:"verb",ex:"Don't stare — it's impolite."},
+     {w:"to wave",d:"verb",ex:"They waved goodbye from the train."},
+     {w:"to blush",d:"verb",ex:"She blushed at the compliment."},
+     {w:"a gesture",d:"noun",ex:"A small gesture can mean a lot."}],
+    rule:"<b>must</b> = you're almost certain it's true (<i>She must be tired</i>). <b>might / could</b> = it's possible (<i>He might be at home</i>). <b>can't</b> = you're almost certain it's not true (<i>That can't be right</i>).",
+    quiz:[
+     {q:"The lights are off — they ___ be out.",o:["must","can't","might"],a:0,why:"Strong certainty from evidence (lights off) uses 'must'."},
+     {q:"He's not answering; he ___ be busy.",o:["can't","must","might"],a:2,why:"A possible explanation uses 'might'."},
+     {q:"That ___ be John — he's in Spain this week.",o:["must","can't","might"],a:1,why:"Near-certainty that something is impossible uses 'can't'."}],
+    pron:[{w:"face",s:"/eɪ/ diphthong",c:"'ay'"},{w:"eye",s:"/aɪ/ diphthong",c:"'eye'"},{w:"nose",s:"/əʊ/ diphthong",c:"'oh'"}]}
+ ]},
+
+ {id:7,title:"Home & Conditions",lessons:[
+   {id:"7A",name:"Term Time",vocabTopic:"Education",grammarTopic:"First conditional & future time clauses",pronTopic:"The letter u",
+    vocab:[
+     {w:"to revise",d:"verb",ex:"I need to revise for my exam tonight."},
+     {w:"a deadline",d:"noun",ex:"The deadline is next Friday."},
+     {w:"to hand in",d:"phrasal verb",ex:"Hand in your essay by noon."},
+     {w:"a degree",d:"noun",ex:"She has a degree in biology."},
+     {w:"to pass / fail",d:"verb",ex:"He passed every subject this term."},
+     {w:"a subject",d:"noun",ex:"My favourite subject is history."}],
+    rule:"<b>First conditional</b>: <i>if</i> + present simple, <i>will</i> + verb (<i>If I study, I'll pass</i>) — for likely future situations. After <b>when, until, as soon as, before</b>, use the present, not <i>will</i>.",
+    quiz:[
+     {q:"If you ___ hard, you ___ the exam.",o:["study / will pass","will study / pass","study / pass"],a:0,why:"First conditional: if + present, will + verb for a likely future."},
+     {q:"I'll call you as soon as I ___ home.",o:["will get","get","got"],a:1,why:"After 'as soon as' we use the present, not 'will'."},
+     {q:"We won't start until everyone ___ here.",o:["will be","is","was"],a:1,why:"After 'until' we use the present simple, not 'will'."}],
+    pron:[{w:"put",s:"/ʊ/ short u",c:"vs cup"},{w:"cup",s:"/ʌ/ open u",c:"vs put"},{w:"music",s:"/juː/ 'yoo'",c:"long"}]},
+   {id:"7B",name:"House or Home?",vocabTopic:"Houses",grammarTopic:"Second conditional",pronTopic:"Sentence stress & the letter c",
+    vocab:[
+     {w:"cosy",d:"adjective",ex:"The cottage was small but cosy."},
+     {w:"spacious",d:"adjective",ex:"The flat is bright and spacious."},
+     {w:"to move in",d:"phrasal verb",ex:"They moved in last month."},
+     {w:"a tenant",d:"noun",ex:"The tenant pays rent monthly."},
+     {w:"a mortgage",d:"noun",ex:"We're still paying off the mortgage."},
+     {w:"to do up",d:"phrasal verb",ex:"They did up the old kitchen themselves."}],
+    rule:"<b>Second conditional</b>: <i>if</i> + past simple, <i>would</i> + verb (<i>If I had more money, I'd travel</i>) — for imaginary or unlikely present/future situations. Use <i>were</i> for all persons in formal style (<i>If I were you…</i>).",
+    quiz:[
+     {q:"If I ___ rich, I ___ buy a bigger house.",o:["was / will","were / would","am / would"],a:1,why:"Second conditional: if + past ('were'), would + verb for an imaginary case."},
+     {q:"What ___ you do if you ___ the lottery?",o:["will / win","would / won","would / win"],a:1,why:"The question form keeps would + base verb with past in the if-clause."},
+     {q:"If I ___ you, I'd take the offer.",o:["am","were","would be"],a:1,why:"The fixed phrase 'If I were you' uses 'were' for all persons."}],
+    pron:[{w:"city",s:"soft c /s/",c:"before i/e"},{w:"cat",s:"hard c /k/",c:"before a/o/u"}]}
+ ]},
+
+ {id:8,title:"Work & Service",lessons:[
+   {id:"8A",name:"The Right Job for You",vocabTopic:"Work",grammarTopic:"Gerunds & infinitives",pronTopic:"Word stress",
+    vocab:[
+     {w:"to apply for",d:"phrasal verb",ex:"I applied for three jobs this week."},
+     {w:"a colleague",d:"noun",ex:"My colleagues are friendly and helpful."},
+     {w:"a salary",d:"noun",ex:"The salary is good for a first job."},
+     {w:"to be promoted",d:"phrase",ex:"She was promoted after one year."},
+     {w:"demanding",d:"adjective",ex:"It's a demanding but rewarding role."},
+     {w:"a shift",d:"noun",ex:"I work the early shift on weekends."}],
+    rule:"Some verbs take the <b>-ing</b> form (<i>enjoy, finish, avoid</i> → <i>I enjoy working</i>). Others take the <b>infinitive</b> (<i>want, decide, hope</i> → <i>I want to work</i>). After prepositions, always use <b>-ing</b> (<i>good at cooking</i>).",
+    quiz:[
+     {q:"I enjoy ___ with a team.",o:["to work","working","work"],a:1,why:"'enjoy' is always followed by the -ing form."},
+     {q:"She decided ___ for the promotion.",o:["applying","to apply","apply"],a:1,why:"'decide' is followed by the infinitive 'to apply'."},
+     {q:"He's good at ___ problems quickly.",o:["solve","to solve","solving"],a:2,why:"After a preposition ('at') we always use the -ing form."}],
+    pron:[{w:"emPLOYee",s:"stress: -ploy-",c:"3rd... no, 2nd"},{w:"COLleague",s:"stress: col-",c:"1st syllable"}]},
+   {id:"8B",name:"Service with a Smile?",vocabTopic:"Verb→noun",grammarTopic:"Reported speech",pronTopic:"The letters ai and air",
+    vocab:[
+     {w:"to complain",d:"verb → complaint",ex:"He complained about the slow service."},
+     {w:"to refund",d:"verb → refund",ex:"They gave me a full refund."},
+     {w:"to recommend",d:"verb → recommendation",ex:"I'd recommend this café to anyone."},
+     {w:"polite",d:"adjective",ex:"The staff were very polite."},
+     {w:"to deliver",d:"verb → delivery",ex:"They deliver within the hour."},
+     {w:"prompt",d:"adjective",ex:"We got a prompt reply to our email."}],
+    rule:"In <b>reported speech</b>, tenses usually shift back: present → past (<i>'I'm tired' → She said she was tired</i>); will → would; can → could. Time words change too (<i>tomorrow → the next day</i>).",
+    quiz:[
+     {q:"\"I'm busy.\" → He said he ___ busy.",o:["is","was","has been"],a:1,why:"Present 'am' shifts back to past 'was' in reported speech."},
+     {q:"\"I'll call you.\" → She said she ___ call me.",o:["will","would","could"],a:1,why:"'will' shifts to 'would' in reported speech."},
+     {q:"\"I can help.\" → He said he ___ help.",o:["can","could","would"],a:1,why:"'can' shifts to 'could' in reported speech."}],
+    pron:[{w:"rain",s:"/eɪ/ 'ay'",c:"ai sound"},{w:"chair",s:"/eə/ 'air'",c:"air sound"}]}
+ ]},
+
+ {id:9,title:"Luck & Technology",lessons:[
+   {id:"9A",name:"I Was So Lucky!",vocabTopic:"Adjectives & adverbs",grammarTopic:"Third conditional",pronTopic:"Weak 'have'",
+    vocab:[
+     {w:"fortunate",d:"adjective → fortunately",ex:"Fortunately, no one was hurt."},
+     {w:"to bump into",d:"phrasal verb",ex:"I bumped into an old friend yesterday."},
+     {w:"a coincidence",d:"noun",ex:"What a coincidence — we wore the same shirt!"},
+     {w:"narrowly",d:"adverb",ex:"We narrowly missed the train."},
+     {w:"to end up",d:"phrasal verb",ex:"We ended up staying an extra night."},
+     {w:"unexpected",d:"adjective",ex:"It was an unexpected but lovely surprise."}],
+    rule:"<b>Third conditional</b>: <i>if</i> + past perfect, <i>would have</i> + past participle (<i>If I had left earlier, I would have caught the train</i>) — for imaginary situations in the past that didn't happen.",
+    quiz:[
+     {q:"If I ___ earlier, I ___ the bus.",o:["had left / would have caught","left / would catch","leave / will catch"],a:0,why:"Third conditional: if + past perfect, would have + past participle."},
+     {q:"She ___ won if she ___ harder.",o:["would have / had tried","would / tried","will have / tries"],a:0,why:"The main clause needs 'would have' + past participle; the if-clause needs the past perfect."},
+     {q:"If we ___ a map, we wouldn't have got lost.",o:["had","had had","have"],a:1,why:"The if-clause of a third conditional uses the past perfect ('had had')."}],
+    pron:[{w:"would have",s:"weak: 'would-əv'",c:"not 'would of'"},{w:"could have",s:"weak: 'could-əv'",c:"reduced"}]},
+   {id:"9B",name:"Power Cut",vocabTopic:"Electronic devices",grammarTopic:"Quantifiers",pronTopic:"Linking sounds",
+    vocab:[
+     {w:"to charge",d:"verb",ex:"I need to charge my phone."},
+     {w:"to plug in",d:"phrasal verb",ex:"Plug in the laptop before it dies."},
+     {w:"a device",d:"noun",ex:"This app works on any device."},
+     {w:"to switch off",d:"phrasal verb",ex:"Switch off the lights when you leave."},
+     {w:"to back up",d:"phrasal verb",ex:"Always back up your files."},
+     {w:"a battery",d:"noun",ex:"The battery lasts all day."}],
+    rule:"<b>much</b> / <b>little</b> = uncountable nouns (<i>much time</i>). <b>many</b> / <b>few</b> = countable (<i>many devices</i>). <b>some</b> = positive; <b>any</b> = questions/negatives. <b>a lot of</b> works with both.",
+    quiz:[
+     {q:"There isn't ___ battery left.",o:["many","much","few"],a:1,why:"'battery' is uncountable here, so we use 'much'."},
+     {q:"How ___ devices do you own?",o:["much","many","little"],a:1,why:"'devices' is countable plural, so we use 'many'."},
+     {q:"I don't have ___ time right now.",o:["some","any","many"],a:1,why:"In a negative sentence we use 'any', not 'some'."}],
+    pron:[{w:"turn it on",s:"link: 'tur-ni-ton'",c:"smooth"},{w:"plug it in",s:"link: 'plu-gi-tin'",c:"smooth"}]}
+ ]},
+
+ {id:10,title:"Icons & Mystery",lessons:[
+   {id:"10A",name:"Idols and Icons",vocabTopic:"Compound nouns",grammarTopic:"Relative clauses",pronTopic:"Word stress",
+    vocab:[
+     {w:"a role model",d:"compound noun",ex:"She's a real role model for young athletes."},
+     {w:"a breakthrough",d:"compound noun",ex:"His invention was a major breakthrough."},
+     {w:"world-famous",d:"compound adjective",ex:"The singer is now world-famous."},
+     {w:"to look up to",d:"phrasal verb",ex:"Many people look up to her."},
+     {w:"influential",d:"adjective",ex:"He was an influential thinker."},
+     {w:"a legacy",d:"noun",ex:"Her legacy still inspires others."}],
+    rule:"<b>Defining relative clauses</b> give essential info, no commas (<i>The man who called is my uncle</i>). <b>Non-defining</b> add extra info, with commas (<i>My uncle, who lives abroad, called</i>). Use <i>who</i> (people), <i>which</i> (things), <i>that</i> (defining only).",
+    quiz:[
+     {q:"That's the woman ___ wrote the book.",o:["which","who","whose"],a:1,why:"A person in a defining clause is introduced with 'who'."},
+     {q:"My phone, ___ is two years old, still works.",o:["that","which","who"],a:1,why:"A non-defining clause about a thing uses 'which' with commas."},
+     {q:"This is the café ___ we first met.",o:["where","which","who"],a:0,why:"A place where something happens uses 'where'."}],
+    pron:[{w:"PHOtograph",s:"stress: pho-",c:"1st syllable"},{w:"phoTOGraphy",s:"stress: -tog-",c:"shifts"}]},
+   {id:"10B",name:"And the Murderer Is…",vocabTopic:"Crime",grammarTopic:"Question tags",pronTopic:"Intonation in tags",
+    vocab:[
+     {w:"a witness",d:"noun",ex:"The witness described the suspect."},
+     {w:"a suspect",d:"noun",ex:"Police questioned three suspects."},
+     {w:"evidence",d:"noun (uncountable)",ex:"There wasn't enough evidence to convict."},
+     {w:"to investigate",d:"verb",ex:"Detectives are investigating the case."},
+     {w:"guilty / innocent",d:"adjective pair",ex:"The jury found him not guilty."},
+     {w:"a clue",d:"noun",ex:"The detective followed every clue."}],
+    rule:"<b>Question tags</b> are short questions added to statements. Positive statement → negative tag (<i>You're coming, aren't you?</i>); negative statement → positive tag (<i>He isn't here, is he?</i>). The tag uses the same auxiliary or <i>do</i>.",
+    quiz:[
+     {q:"She's a detective, ___ ?",o:["is she","isn't she","doesn't she"],a:1,why:"A positive statement takes a negative tag: 'isn't she?'."},
+     {q:"They didn't see anything, ___ ?",o:["did they","didn't they","do they"],a:0,why:"A negative statement takes a positive tag: 'did they?'."},
+     {q:"You've read the report, ___ ?",o:["have you","haven't you","didn't you"],a:1,why:"A positive present-perfect statement takes the negative tag 'haven't you?'."}],
+    pron:[{w:"…isn't it? ↗",s:"rising = real question",c:"unsure"},{w:"…isn't it? ↘",s:"falling = seeking agreement",c:"sure"}]}
+ ]}
+];
+
+/* =========================================================
+   READING & LISTENING — original content for all 20 lessons.
+   reading: a short original passage + comprehension questions.
+   listening: a short original "audio script" (read aloud by the
+   browser voice) + gap-fill / multiple-choice check.
+   None of this is copied from the textbook.
+========================================================= */
+const READING={
+ "1A":{
+  title:"The Slow Cook Who Won the Town",
+  text:"Mara never rushed in the kitchen. While her neighbours bought ready meals, she chopped vegetables by hand and let her sauces simmer for hours. People laughed at first — who has time for that? But when the town held its food festival, Mara's slow-cooked stew won first prize. The judges said it was the deepest flavour they had ever tasted. Now half the town simmers their sauces too, and the ready-meal shop has closed.",
+  q:[{q:"Why did people laugh at Mara at first?",o:["Her food was bland","She cooked too slowly for modern life","She never cooked at all"],a:1},
+     {q:"What happened to the ready-meal shop?",o:["It won a prize","It got busier","It closed"],a:2}]
+ },
+ "1B":{
+  title:"Two Brothers, One House",
+  text:"Sam and Theo are brothers, but no one would guess it. Sam is easy-going and never argues; Theo is stubborn and loves a good debate. Yet they get on surprisingly well. Sam says they take after different parents — he's calm like their mother, while Theo is fiery like their father. When they disagree, Sam simply makes tea and waits. Somehow, by the second cup, Theo has usually changed his mind.",
+  q:[{q:"How are the two brothers different?",o:["One is calm, one is stubborn","They look identical","Neither likes tea"],a:0},
+     {q:"What does Sam do when they disagree?",o:["He shouts back","He leaves the house","He makes tea and waits"],a:2}]
+ },
+ "2A":{
+  title:"The Jar on the Shelf",
+  text:"Last year I was always broke. Whatever I earned, I spent. Then I read about a simple trick: a jar on the shelf. Every evening I put in any coins from my pocket. I didn't think it would matter — they were only coins. But after eleven months I counted the jar and found I had saved enough for a flight home. I hadn't given up a single thing I loved. I had just stopped letting small money disappear.",
+  q:[{q:"What was the writer's money problem?",o:["They earned nothing","They spent whatever they earned","They lost their wallet"],a:1},
+     {q:"What did the jar trick prove?",o:["Small amounts add up","Coins are worthless","Flights are cheap"],a:0}]
+ },
+ "2B":{
+  title:"The Day Everything Changed",
+  text:"I was exhausted, freezing, and ready to give up. I had been climbing for nine hours and the summit still looked impossibly far. Then the clouds suddenly broke. Below me the whole valley glowed gold in the evening light. I was no longer tired — I was thrilled. People ask why I climb. I tell them: for thirty seconds like those, I would do the whole painful day again.",
+  q:[{q:"How did the climber feel before the clouds broke?",o:["Thrilled","Exhausted and ready to quit","Furious"],a:1},
+     {q:"What changed their feelings?",o:["The view of the golden valley","Reaching the summit","Meeting other climbers"],a:0}]
+ },
+ "3A":{
+  title:"The Race Across the City",
+  text:"Two friends made a bet: who could cross the city faster — Ana by car, or Leo by bike? Ana set off confidently. But she got stuck in traffic for forty minutes, took a wrong detour, and paid for expensive parking. Leo took a shortcut through the park, never stopped once, and arrived twenty minutes earlier. The fastest route, he said, isn't always the one with an engine.",
+  q:[{q:"Why was Ana slower?",o:["Her car broke down","Traffic, a detour and parking","She got lost in the park"],a:1},
+     {q:"What is the main point of the story?",o:["Cars are always faster","Bikes can be faster in cities","Parking is cheap"],a:1}]
+ },
+ "3B":{
+  title:"The Quiet One",
+  text:"Everyone assumed Priya was shy because she rarely spoke in meetings. They generalized: quiet means weak. It was a common misconception. When the company faced a crisis, it was Priya who stayed calm, asked the right questions, and found the solution no one else had seen. Her manager later admitted he had completely misjudged her. Sometimes the person who says the least understands the most.",
+  q:[{q:"What did people assume about Priya?",o:["She was the manager","Being quiet meant she was weak","She talked too much"],a:1},
+     {q:"What did Priya do in the crisis?",o:["She stayed silent","She found the solution","She left the company"],a:1}]
+ },
+ "4A":{
+  title:"Dinner with Phones",
+  text:"At our family dinners, there used to be one rule that no one followed: no phones at the table. Everyone scrolled between bites. Then my grandmother made a new rule — the first person to check a notification washes the dishes. Suddenly nobody touched their phone. We actually talked. It turns out we didn't need willpower; we just needed the right consequence.",
+  q:[{q:"What was the original rule?",o:["No phones at the table","Phones must be on mute","Grandmother washes dishes"],a:0},
+     {q:"Why did the new rule work?",o:["Phones were banned from the house","There was a clear consequence","Nobody owned a phone"],a:1}]
+ },
+ "4B":{
+  title:"The Late Starter",
+  text:"Diego couldn't swim at thirty. He found it embarrassing and confusing — everyone else seemed to manage so easily. But he refused to give up. Twice a week, he practised. Six months later he was able to swim a full length without stopping. The next year, he completed a charity sea swim. People are never too old to learn, he says. They just have to be patient enough not to quit on the first difficult day.",
+  q:[{q:"What couldn't Diego do at thirty?",o:["Ride a bike","Swim","Drive"],a:1},
+     {q:"What does Diego believe?",o:["You're never too old to learn","Swimming is easy","Quitting is fine"],a:0}]
+ },
+ "5A":{
+  title:"The Final Point",
+  text:"It was the last point of the match. My opponent had beaten me twice before, and the crowd expected the same again. I was serving. While I was bouncing the ball, I remembered all the early mornings I had spent training. Then I served — and won. The match ended not in a draw but in my first ever victory against her. Sometimes the work you did months ago decides the moment.",
+  q:[{q:"What had happened in their previous matches?",o:["The writer always won","The opponent had won twice","They always drew"],a:1},
+     {q:"How did this match end?",o:["In a draw","The writer's first victory","The opponent won again"],a:1}]
+ },
+ "5B":{
+  title:"The Friendship That Survived",
+  text:"Nadia and I fell out badly when we were sixteen — over something so small I can't even remember it now. For two years we didn't speak. Then one day we bumped into each other and simply made up, as if no time had passed. We used to think a real friendship never has arguments. Now we know the opposite: a real friendship is one that survives them.",
+  q:[{q:"Why did they stop speaking?",o:["A serious betrayal","Something small they can't recall","One of them moved away"],a:1},
+     {q:"What did they learn about friendship?",o:["Real friends never argue","Real friendship survives arguments","Arguments end friendships"],a:1}]
+ },
+ "6A":{
+  title:"Filmed in Secret",
+  text:"The award-winning documentary was filmed in complete secrecy. Permission had been refused by the authorities, so the crew worked at night. A sequel is now being planned, this time with full support. When the film was finally released, it was seen by millions in its first week. The director said the danger had been worth it: some stories, she believes, must be told no matter the cost.",
+  q:[{q:"Why did the crew work at night?",o:["It looked better on film","Permission had been refused","The actors were busy"],a:1},
+     {q:"What is happening now?",o:["A sequel is being planned","The film was banned","The director retired"],a:0}]
+ },
+ "6B":{
+  title:"Reading the Room",
+  text:"My grandmother could read a room without a word being spoken. A slight frown, a quick glance away, the way someone nodded too fast — she noticed everything. \"He must be worried,\" she'd whisper, \"and she can't be happy about it.\" She was almost always right. She taught me that people say far more with their faces than with their mouths, if only you take the time to watch.",
+  q:[{q:"What was the grandmother good at?",o:["Speaking loudly","Reading people's body language","Telling long stories"],a:1},
+     {q:"What did she teach the writer?",o:["Faces reveal more than words","Never trust anyone","Always speak first"],a:0}]
+ },
+ "7A":{
+  title:"The Night Before the Deadline",
+  text:"If I hand this essay in on time, I'll finally relax. That was my plan — but it's now midnight and I've barely started revising. As soon as I open my notes, my phone lights up. I tell myself I'll work until I finish, but I keep checking the time instead. When this deadline is over, I promise myself, I'll never leave things this late again. (I always say that.)",
+  q:[{q:"What is the writer's situation?",o:["The essay is finished","It's late and they've barely started","The deadline was cancelled"],a:1},
+     {q:"What does the writer keep doing instead of working?",o:["Sleeping","Checking the time and phone","Reading other essays"],a:1}]
+ },
+ "7B":{
+  title:"If I Had the Space",
+  text:"Our flat is small but cosy. Still, I dream sometimes. If I had a bigger place, I'd build a library with a window seat. If money were no object, I'd do up an old country cottage. But then I look around at our tiny, warm rooms, full of the people I love, and I wonder if a spacious house would really make us any happier. Maybe home isn't about size at all.",
+  q:[{q:"What would the writer build with more space?",o:["A swimming pool","A library with a window seat","A garage"],a:1},
+     {q:"What does the writer conclude?",o:["Bigger is always better","Home may not be about size","They will move soon"],a:1}]
+ },
+ "8A":{
+  title:"The Job That Found Her",
+  text:"Lena applied for twelve jobs and was rejected by all of them. She decided to stop chasing roles she thought she should want, and started doing what she enjoyed — building small websites for free. One of those clients offered her a salary on the spot. Within a year she was promoted. She'd spent months trying to get a job, when really she just needed to do good work and let the job find her.",
+  q:[{q:"What did Lena do after twelve rejections?",o:["Gave up completely","Did work she enjoyed for free","Applied for twelve more"],a:1},
+     {q:"How did she finally get a job?",o:["A client offered her one","She kept applying online","A friend hired her"],a:0}]
+ },
+ "8B":{
+  title:"The Complaint",
+  text:"The meal arrived cold, so I called the waiter over. I expected an argument. Instead, he apologised at once, said he would bring a fresh dish, and promised a refund. He was so polite and prompt that I left a generous tip and recommended the place to everyone. Good service isn't about never making mistakes, the manager told me later. It's about how quickly and kindly you fix them.",
+  q:[{q:"What was wrong with the meal?",o:["It was too small","It arrived cold","It was the wrong dish"],a:1},
+     {q:"Why did the writer recommend the restaurant?",o:["The food was free","The service fixed the problem kindly","It was very cheap"],a:1}]
+ },
+ "9A":{
+  title:"The Missed Train",
+  text:"If I had caught the 8:15 train, I would never have met Sofia. But I overslept, narrowly missed it, and ended up on the next one — sitting opposite a stranger reading the same rare book as me. We started talking. What a coincidence, we said. Three years later, we're married. Sometimes the worst piece of luck turns out to be the best thing that ever happened to you.",
+  q:[{q:"What would have happened if the writer had caught the first train?",o:["They'd have arrived earlier","They'd never have met Sofia","They'd have missed work"],a:1},
+     {q:"What was the lucky coincidence?",o:["Sofia read the same rare book","They sat in first class","The train was empty"],a:0}]
+ },
+ "9B":{
+  title:"The Power Cut",
+  text:"There wasn't much battery left in any of our devices when the power cut began. For the first hour we panicked — nothing to charge, no screens to scroll. Then someone found candles and an old board game. We talked and laughed for hours. When the lights finally came back, nobody rushed to plug anything in. We had remembered something we'd almost forgotten: how to simply be together.",
+  q:[{q:"How did the family feel in the first hour?",o:["Relaxed","They panicked","Bored and silent"],a:1},
+     {q:"What did they rediscover?",o:["How to fix the power","How to be together without screens","An old phone charger"],a:1}]
+ },
+ "10A":{
+  title:"The Quiet Role Model",
+  text:"The athlete who I look up to most never won a gold medal. She was the runner who always stopped to help a fallen competitor — the one whose name few people remember. Her legacy isn't a record that will be broken one day. It's the dozens of young athletes, of whom I am one, who learned from her that how you compete matters more than whether you win.",
+  q:[{q:"What was unusual about this role model?",o:["She won every race","She never won gold but helped others","She refused to compete"],a:1},
+     {q:"What is her real legacy?",o:["A world record","The athletes she inspired","A gold medal"],a:1}]
+ },
+ "10B":{
+  title:"The Missing Clue",
+  text:"The detective had questioned every suspect and examined all the evidence, but something didn't add up. The witness had seen a tall man leave at nine, hadn't she? Yet the clock in the photograph showed half past eight. That single detail was the clue everyone had missed. The man they'd called innocent was guilty after all — and the time on a kitchen clock had given him away.",
+  q:[{q:"What detail did everyone miss?",o:["A fingerprint","The time on the clock in the photo","A hidden door"],a:1},
+     {q:"What was the final conclusion?",o:["The man was innocent","The man was guilty after all","The witness was lying"],a:1}]
+ }
+};
+
+const LISTENING={
+ "1A":{
+  intro:"Listen to a chef giving one quick tip.",
+  script:"My best advice for beginners is simple. Don't rush. Let your sauce simmer slowly, taste it often, and add salt only at the end. A bland dish almost always just needs a little more patience.",
+  q:[{q:"When should you add salt, according to the chef?",o:["At the start","In the middle","At the end"],a:2},
+     {q:"What does a bland dish usually need?",o:["More patience","More oil","More heat"],a:0}]
+ },
+ "1B":{
+  intro:"Listen to someone describing a relative.",
+  script:"Everyone says I take after my aunt. We're both stubborn, both talkative, and we both get on with absolutely everyone. The only difference is that she's far more easy-going than I'll ever be.",
+  q:[{q:"Who does the speaker take after?",o:["Their mother","Their aunt","Their brother"],a:1},
+     {q:"What is the main difference between them?",o:["The aunt is more easy-going","The aunt is stubborn","The aunt is quiet"],a:0}]
+ },
+ "2A":{
+  intro:"Listen to a short money tip.",
+  script:"People think you have to give up the things you love to save money. You don't. Just stop the small amounts disappearing. Put your spare coins in a jar every night, and in a year you'll be amazed.",
+  q:[{q:"What does the speaker say you don't have to do?",o:["Give up things you love","Open a bank account","Stop eating out"],a:0},
+     {q:"What should you do every night?",o:["Count your money","Put spare coins in a jar","Spend less"],a:1}]
+ },
+ "2B":{
+  intro:"Listen to someone talk about a hard experience.",
+  script:"I'd been walking for hours and I was absolutely exhausted. It was freezing and I was starving. But the moment I saw the view, I was thrilled. I forgot all the pain instantly.",
+  q:[{q:"How did the speaker feel during the walk?",o:["Thrilled","Exhausted, freezing, starving","Relaxed"],a:1},
+     {q:"What changed their mood?",o:["Eating food","Seeing the view","Resting"],a:1}]
+ },
+ "3A":{
+  intro:"Listen to travel advice for the city.",
+  script:"If you're crossing the centre at rush hour, don't take the car. You'll get stuck in traffic and pay a fortune for parking. Take a bike. There's a shortcut through the park that saves you twenty minutes.",
+  q:[{q:"What does the speaker advise against?",o:["Taking a bike","Taking the car at rush hour","Walking"],a:1},
+     {q:"How much time does the shortcut save?",o:["Ten minutes","Twenty minutes","An hour"],a:1}]
+ },
+ "3B":{
+  intro:"Listen to someone correct a misconception.",
+  script:"People always assume that the quiet person in the meeting has nothing to say. That's a real misconception. Often it's the quiet one who's listening most carefully and who, in the end, has the best idea.",
+  q:[{q:"What do people wrongly assume?",o:["Quiet people have nothing to say","Quiet people are managers","Meetings are useless"],a:0},
+     {q:"What does the speaker say about the quiet person?",o:["They leave early","They often have the best idea","They never listen"],a:1}]
+ },
+ "4A":{
+  intro:"Listen to a tip about phone manners.",
+  script:"Here's a simple rule for dinner. You don't have to switch your phone off completely, but you should turn it face down and silence notifications. It's rude to scroll while someone is talking to you.",
+  q:[{q:"What should you do with your phone at dinner?",o:["Switch it off","Turn it face down and silence it","Leave it ringing"],a:1},
+     {q:"What does the speaker call rude?",o:["Turning the phone off","Scrolling while someone talks","Silencing notifications"],a:1}]
+ },
+ "4B":{
+  intro:"Listen to someone describe learning a skill.",
+  script:"When I started, I was confused and a bit embarrassed. I couldn't do it at all. But I didn't give up, and after six months I was able to manage it easily. Now I can't believe I once found it so hard.",
+  q:[{q:"How did the speaker feel at the start?",o:["Confident","Confused and embarrassed","Bored"],a:1},
+     {q:"What happened after six months?",o:["They gave up","They were able to do it easily","It got harder"],a:1}]
+ },
+ "5A":{
+  intro:"Listen to an athlete after a match.",
+  script:"My opponent had beaten me twice before, so nobody expected me to win. But I'd been training every morning for months. When the final point came, all that early work paid off. We didn't draw — I won.",
+  q:[{q:"What had happened in earlier matches?",o:["The speaker had won","The opponent had won twice","They had drawn"],a:1},
+     {q:"What made the difference this time?",o:["Months of training","A new racket","The crowd"],a:0}]
+ },
+ "5B":{
+  intro:"Listen to someone talk about an old friend.",
+  script:"We fell out years ago over something silly and didn't speak for two years. Then we bumped into each other and just made up. I used to think good friends never argue. Now I know real friends are the ones who come back.",
+  q:[{q:"How long did they not speak?",o:["Two months","Two years","Ten years"],a:1},
+     {q:"What does the speaker now believe?",o:["Good friends never argue","Real friends come back","Friendship is impossible"],a:1}]
+ },
+ "6A":{
+  intro:"Listen to a director talk about a film.",
+  script:"The whole thing was filmed at night because permission had been refused. It was risky. But once it was released, it was seen by millions. A sequel is being planned now, and this time we have full support.",
+  q:[{q:"Why was it filmed at night?",o:["Better lighting","Permission had been refused","The actors preferred it"],a:1},
+     {q:"What is being planned now?",o:["A sequel","A remake","Nothing"],a:0}]
+ },
+ "6B":{
+  intro:"Listen to advice about understanding people.",
+  script:"Watch people's faces, not just their words. A frown, a glance away, a nod that comes too quickly. He might say he's fine, but if he can't look at you, something must be wrong.",
+  q:[{q:"What should you watch?",o:["People's words only","People's faces","The clock"],a:1},
+     {q:"What might a quick nod mean?",o:["Real agreement","Something could be wrong","Total honesty"],a:1}]
+ },
+ "7A":{
+  intro:"Listen to a student talk about studying.",
+  script:"My plan is always the same. As soon as I get home, I'll start revising, and if I work hard, I'll finish early. But the moment I open my notes, I check my phone. I never learn until the deadline is right in front of me.",
+  q:[{q:"What is the student's plan?",o:["To revise as soon as they get home","To study at the library","To skip the exam"],a:0},
+     {q:"What actually happens?",o:["They finish early","They check their phone instead","They study all night"],a:1}]
+ },
+ "7B":{
+  intro:"Listen to someone daydream about a home.",
+  script:"If I had a bigger place, I'd build a library. If money were no object, I'd do up a country cottage. But honestly, our flat is small and cosy and full of people I love. I'm not sure a spacious house would make me any happier.",
+  q:[{q:"What would they build with more space?",o:["A library","A gym","A pool"],a:0},
+     {q:"What is the speaker unsure about?",o:["Whether to move","Whether a bigger house would make them happier","Whether to study"],a:1}]
+ },
+ "8A":{
+  intro:"Listen to someone give career advice.",
+  script:"Don't just apply for jobs you think you should want. Do good work that you enjoy, even for free at first. Make yourself useful, and very often the salary, and the promotion, will find you.",
+  q:[{q:"What does the speaker advise doing at first?",o:["Apply everywhere","Do work you enjoy, even free","Demand a high salary"],a:1},
+     {q:"What will often 'find you'?",o:["The salary and promotion","New problems","A long commute"],a:0}]
+ },
+ "8B":{
+  intro:"Listen to a manager talk about service.",
+  script:"Good service isn't about never making mistakes. The meal will sometimes arrive cold. What matters is how you fix it — a quick apology, a fresh dish, a prompt refund. Be polite and fast, and the customer will come back.",
+  q:[{q:"What does good service NOT mean?",o:["Being polite","Never making mistakes","Fixing problems"],a:1},
+     {q:"What makes a customer come back?",o:["Free food","Being polite and fast when fixing problems","Loud music"],a:1}]
+ },
+ "9A":{
+  intro:"Listen to a story about luck.",
+  script:"If I'd caught my usual train, I'd never have met her. I overslept and narrowly missed it. On the next train I sat opposite a stranger reading the same book as me. What a coincidence. Three years later, we're married.",
+  q:[{q:"Why did the speaker take a different train?",o:["It was faster","They overslept and missed the first","It was cheaper"],a:1},
+     {q:"What was the coincidence?",o:["Same book as a stranger","Same surname","Same town"],a:0}]
+ },
+ "9B":{
+  intro:"Listen to someone remember a power cut.",
+  script:"When the power cut started, there wasn't much battery left on any device. At first we panicked. Then we found candles and a board game, and we talked for hours. When the lights came back, nobody rushed to plug anything in.",
+  q:[{q:"How did they feel at first?",o:["Calm","Panicked","Excited"],a:1},
+     {q:"What did they do when the lights returned?",o:["Charged everything at once","Nobody rushed to plug anything in","Went to bed"],a:1}]
+ },
+ "10A":{
+  intro:"Listen to someone describe a role model.",
+  script:"The athlete I look up to never won a gold medal. She always stopped to help a fallen runner. Her legacy isn't a record. It's all the young athletes, including me, who learned that how you compete matters more than whether you win.",
+  q:[{q:"What did this athlete never win?",o:["A race","A gold medal","A prize"],a:1},
+     {q:"What is her legacy?",o:["A world record","The athletes she inspired","A medal"],a:1}]
+ },
+ "10B":{
+  intro:"Listen to a detective explain the case.",
+  script:"I'd questioned every suspect and the evidence seemed clear. But the witness said the man left at nine, while the clock in the photograph showed half past eight. That tiny clue changed everything. The 'innocent' man was guilty after all.",
+  q:[{q:"What clue solved the case?",o:["A fingerprint","The clock in the photograph","A letter"],a:1},
+     {q:"What was the final conclusion?",o:["The man was innocent","The man was guilty","The witness did it"],a:1}]
+ }
+};
+
+/* EXTRA VOCAB (added to existing 6 per lesson) + USEFUL PHRASES
+   All original. Keyed by lesson id. */
+const EXTRA_VOCAB={
+ "1A":[
+   {w:"to grill",d:"verb",ex:"We grilled the fish over an open fire."},
+   {w:"to boil",d:"verb",ex:"Boil the eggs for exactly six minutes."},
+   {w:"a recipe",d:"noun",ex:"This recipe has only five ingredients."},
+   {w:"tasty",d:"adjective",ex:"That was a simple but tasty meal."},
+   {w:"raw",d:"adjective",ex:"The middle of the chicken was still raw."},
+   {w:"to season",d:"verb",ex:"Season the soup with salt and pepper."},
+   {w:"a portion",d:"noun",ex:"The portions here are very generous."},
+   {w:"filling",d:"adjective",ex:"Pasta is cheap and filling."},
+   {w:"to overcook",d:"verb",ex:"Don't overcook the vegetables."}],
+ "1B":[
+   {w:"reliable",d:"adjective",ex:"My sister is the most reliable person I know."},
+   {w:"generous",d:"adjective",ex:"He's always generous with his time."},
+   {w:"bossy",d:"adjective",ex:"My little cousin can be quite bossy."},
+   {w:"to look up to",d:"phrasal verb",ex:"I've always looked up to my uncle."},
+   {w:"a relative",d:"noun",ex:"We have relatives all over the country."},
+   {w:"caring",d:"adjective",ex:"She's a warm, caring grandmother."},
+   {w:"to fall out",d:"phrasal verb",ex:"They rarely fall out over anything."},
+   {w:"strict",d:"adjective",ex:"My parents were quite strict about bedtime."},
+   {w:"a bond",d:"noun",ex:"Twins often share a special bond."}],
+ "2A":[
+   {w:"to budget",d:"verb",ex:"I budget carefully at the end of the month."},
+   {w:"a discount",d:"noun",ex:"Students get a ten percent discount."},
+   {w:"to lend",d:"verb",ex:"Can you lend me five dollars?"},
+   {w:"to borrow",d:"verb",ex:"I borrowed a book from the library."},
+   {w:"worth it",d:"phrase",ex:"It was expensive, but worth it."},
+   {w:"to waste",d:"verb",ex:"Don't waste money on things you won't use."},
+   {w:"cash",d:"noun",ex:"I prefer to pay in cash."},
+   {w:"a refund",d:"noun",ex:"They gave me a full refund."},
+   {w:"income",d:"noun",ex:"Most of my income goes on rent."}],
+ "2B":[
+   {w:"delighted",d:"adjective",ex:"We were delighted with the result."},
+   {w:"terrified",d:"adjective",ex:"She's absolutely terrified of spiders."},
+   {w:"enormous",d:"adjective",ex:"They live in an enormous old house."},
+   {w:"boiling",d:"adjective",ex:"It was boiling on the beach today."},
+   {w:"fascinating",d:"adjective",ex:"The lecture was genuinely fascinating."},
+   {w:"awful",d:"adjective",ex:"The weather has been awful all week."},
+   {w:"to transform",d:"verb",ex:"The move transformed her whole life."},
+   {w:"a turning point",d:"noun",ex:"That year was a real turning point."},
+   {w:"grateful",d:"adjective",ex:"I'm so grateful for your help."}],
+ "3A":[
+   {w:"a journey",d:"noun",ex:"It's a long journey by train."},
+   {w:"rush hour",d:"noun",ex:"Avoid driving during rush hour."},
+   {w:"to overtake",d:"verb",ex:"Never overtake on a bend."},
+   {w:"a platform",d:"noun",ex:"The train leaves from platform four."},
+   {w:"delayed",d:"adjective",ex:"Our flight was delayed by two hours."},
+   {w:"a pedestrian",d:"noun",ex:"This area is for pedestrians only."},
+   {w:"to catch",d:"verb",ex:"Hurry, or we'll miss the bus."},
+   {w:"traffic jam",d:"noun",ex:"We sat in a traffic jam for ages."},
+   {w:"on foot",d:"phrase",ex:"It's quicker to go on foot."}],
+ "3B":[
+   {w:"a stereotype",d:"noun",ex:"That's a lazy stereotype, not a fact."},
+   {w:"prejudice",d:"noun",ex:"We should challenge prejudice wherever we see it."},
+   {w:"to judge",d:"verb",ex:"Don't judge people by appearances."},
+   {w:"diverse",d:"adjective",ex:"It's a wonderfully diverse city."},
+   {w:"fair",d:"adjective",ex:"It isn't fair to blame one person."},
+   {w:"to respect",d:"verb",ex:"I respect her honesty."},
+   {w:"open-minded",d:"adjective",ex:"Try to stay open-minded about it."},
+   {w:"to belong",d:"verb",ex:"Everyone wants to feel they belong."},
+   {w:"typical",d:"adjective",ex:"That's a typical misunderstanding."}],
+ "4A":[
+   {w:"to ignore",d:"verb",ex:"She ignored every message I sent."},
+   {w:"polite",d:"adjective",ex:"He was unfailingly polite to the staff."},
+   {w:"to interrupt",d:"verb",ex:"Sorry to interrupt, but it's urgent."},
+   {w:"appropriate",d:"adjective",ex:"That's not appropriate at a funeral."},
+   {w:"to apologise",d:"verb",ex:"He apologised for being late."},
+   {w:"a habit",d:"noun",ex:"Checking your phone in bed is a bad habit."},
+   {w:"considerate",d:"adjective",ex:"It was considerate of you to call."},
+   {w:"to whisper",d:"verb",ex:"They whispered during the film."},
+   {w:"manners",d:"noun (plural)",ex:"His table manners are terrible."}],
+ "4B":[
+   {w:"amazed",d:"adjective",ex:"I was amazed by how fast she learned."},
+   {w:"frustrated",d:"adjective",ex:"He felt frustrated by the slow progress."},
+   {w:"talented",d:"adjective",ex:"She's a hugely talented musician."},
+   {w:"to improve",d:"verb",ex:"My English improved a lot this year."},
+   {w:"a skill",d:"noun",ex:"Cooking is a useful life skill."},
+   {w:"determined",d:"adjective",ex:"She was determined to succeed."},
+   {w:"to succeed",d:"verb",ex:"He finally succeeded after many tries."},
+   {w:"confident",d:"adjective",ex:"I feel confident speaking now."},
+   {w:"to achieve",d:"verb",ex:"You can achieve a lot with practice."}],
+ "5A":[
+   {w:"a referee",d:"noun",ex:"The referee blew the whistle."},
+   {w:"to score",d:"verb",ex:"She scored in the final minute."},
+   {w:"a fan",d:"noun",ex:"The fans cheered loudly."},
+   {w:"to train",d:"verb",ex:"They train six days a week."},
+   {w:"a tournament",d:"noun",ex:"He won the whole tournament."},
+   {w:"fit",d:"adjective",ex:"Running keeps me fit."},
+   {w:"to compete",d:"verb",ex:"Athletes from many countries compete here."},
+   {w:"a coach",d:"noun",ex:"Her coach believed in her."},
+   {w:"to lose",d:"verb",ex:"Nobody likes to lose, but it happens."}],
+ "5B":[
+   {w:"to argue",d:"verb",ex:"We hardly ever argue these days."},
+   {w:"to forgive",d:"verb",ex:"It took years for him to forgive her."},
+   {w:"honest",d:"adjective",ex:"I'll be honest with you."},
+   {w:"to support",d:"verb",ex:"Good friends support each other."},
+   {w:"a misunderstanding",d:"noun",ex:"It was just a small misunderstanding."},
+   {w:"to rely on",d:"phrasal verb",ex:"You can always rely on her."},
+   {w:"genuine",d:"adjective",ex:"She has a genuine kindness."},
+   {w:"to keep in touch",d:"phrase",ex:"We've kept in touch for twenty years."},
+   {w:"a companion",d:"noun",ex:"My dog is a loyal companion."}],
+ "6A":[
+   {w:"a director",d:"noun",ex:"The director won an award for it."},
+   {w:"a screenplay",d:"noun",ex:"The screenplay was based on a novel."},
+   {w:"a soundtrack",d:"noun",ex:"The soundtrack stayed in my head for days."},
+   {w:"to release",d:"verb",ex:"The film was released last spring."},
+   {w:"a character",d:"noun",ex:"The main character is very likeable."},
+   {w:"a remake",d:"noun",ex:"The remake wasn't as good as the original."},
+   {w:"to be based on",d:"phrase",ex:"The story is based on real events."},
+   {w:"a critic",d:"noun",ex:"Critics loved the performance."},
+   {w:"a twist",d:"noun",ex:"The ending had a brilliant twist."}],
+ "6B":[
+   {w:"to shrug",d:"verb",ex:"He just shrugged and walked away."},
+   {w:"to grin",d:"verb",ex:"She grinned at the good news."},
+   {w:"to sigh",d:"verb",ex:"He sighed and closed the laptop."},
+   {w:"to glance",d:"verb",ex:"She glanced at her watch nervously."},
+   {w:"to point",d:"verb",ex:"He pointed at the door."},
+   {w:"a posture",d:"noun",ex:"Good posture makes you look confident."},
+   {w:"to lean",d:"verb",ex:"She leaned against the wall."},
+   {w:"to clench",d:"verb",ex:"He clenched his fists in anger."},
+   {w:"expression",d:"noun",ex:"Her expression gave nothing away."}],
+ "7A":[
+   {w:"a lecture",d:"noun",ex:"The lecture lasted two hours."},
+   {w:"to graduate",d:"verb",ex:"She graduated with top marks."},
+   {w:"a term",d:"noun",ex:"The new term starts in September."},
+   {w:"homework",d:"noun (uncountable)",ex:"I have a lot of homework tonight."},
+   {w:"a tutor",d:"noun",ex:"A private tutor helped me a lot."},
+   {w:"to concentrate",d:"verb",ex:"I can't concentrate with music on."},
+   {w:"a scholarship",d:"noun",ex:"He won a scholarship to study abroad."},
+   {w:"to take notes",d:"phrase",ex:"Always take notes in lectures."},
+   {w:"an assignment",d:"noun",ex:"The assignment is due on Monday."}],
+ "7B":[
+   {w:"a landlord",d:"noun",ex:"Our landlord raised the rent again."},
+   {w:"a neighbourhood",d:"noun",ex:"It's a quiet, friendly neighbourhood."},
+   {w:"furnished",d:"adjective",ex:"The flat comes fully furnished."},
+   {w:"a suburb",d:"noun",ex:"They live in a suburb outside the city."},
+   {w:"to rent",d:"verb",ex:"We rent a small flat near the centre."},
+   {w:"a view",d:"noun",ex:"The view from the balcony is stunning."},
+   {w:"to settle in",d:"phrasal verb",ex:"It took us a month to settle in."},
+   {w:"a corridor",d:"noun",ex:"The bedrooms are down the corridor."},
+   {w:"affordable",d:"adjective",ex:"We finally found an affordable place."}],
+ "8A":[
+   {w:"a candidate",d:"noun",ex:"They interviewed six candidates."},
+   {w:"an interview",d:"noun",ex:"The interview went really well."},
+   {w:"to hire",d:"verb",ex:"They decided to hire her on the spot."},
+   {w:"to resign",d:"verb",ex:"He resigned after just a month."},
+   {w:"a deadline",d:"noun",ex:"We met the deadline with hours to spare."},
+   {w:"rewarding",d:"adjective",ex:"Teaching is a rewarding job."},
+   {w:"a CV",d:"noun",ex:"Send me your CV by Friday."},
+   {w:"overtime",d:"noun",ex:"I worked overtime all last week."},
+   {w:"a reference",d:"noun",ex:"My old boss gave me a great reference."}],
+ "8B":[
+   {w:"a customer",d:"noun",ex:"The customer is always right, they say."},
+   {w:"to handle",d:"verb",ex:"She handled the complaint calmly."},
+   {w:"helpful",d:"adjective",ex:"The staff were extremely helpful."},
+   {w:"to queue",d:"verb",ex:"We queued for twenty minutes."},
+   {w:"a receipt",d:"noun",ex:"Keep the receipt in case of problems."},
+   {w:"to exchange",d:"verb",ex:"Can I exchange this for a larger size?"},
+   {w:"satisfied",d:"adjective",ex:"I left the shop very satisfied."},
+   {w:"a guarantee",d:"noun",ex:"The product has a two-year guarantee."},
+   {w:"efficient",d:"adjective",ex:"The service here is fast and efficient."}],
+ "9A":[
+   {w:"to deserve",d:"verb",ex:"She deserved every bit of her success."},
+   {w:"by chance",d:"phrase",ex:"We met completely by chance."},
+   {w:"an opportunity",d:"noun",ex:"It was an opportunity I couldn't miss."},
+   {w:"to regret",d:"verb",ex:"I don't regret a single decision."},
+   {w:"lucky",d:"adjective",ex:"I was lucky the weather held."},
+   {w:"to turn out",d:"phrasal verb",ex:"Everything turned out fine in the end."},
+   {w:"a stroke of luck",d:"phrase",ex:"Finding that job was a stroke of luck."},
+   {w:"to come across",d:"phrasal verb",ex:"I came across an old photo yesterday."},
+   {w:"fate",d:"noun",ex:"Some people believe in fate."}],
+ "9B":[
+   {w:"a screen",d:"noun",ex:"The screen cracked when I dropped it."},
+   {w:"to update",d:"verb",ex:"Remember to update the software."},
+   {w:"wireless",d:"adjective",ex:"These headphones are wireless."},
+   {w:"to install",d:"verb",ex:"I installed the new app last night."},
+   {w:"a gadget",d:"noun",ex:"He loves buying the latest gadgets."},
+   {w:"to crash",d:"verb",ex:"My laptop crashed and I lost the file."},
+   {w:"a signal",d:"noun",ex:"There's no signal up in the mountains."},
+   {w:"to recharge",d:"verb",ex:"I need to recharge my phone."},
+   {w:"a power cut",d:"noun",ex:"The storm caused a power cut."}],
+ "10A":[
+   {w:"a hero",d:"noun",ex:"She was a hero to a whole generation."},
+   {w:"an icon",d:"noun",ex:"He became a cultural icon overnight."},
+   {w:"to inspire",d:"verb",ex:"Her story inspires young people."},
+   {w:"famous",d:"adjective",ex:"He's famous all over the world."},
+   {w:"an achievement",d:"noun",ex:"Winning was an incredible achievement."},
+   {w:"to admire",d:"verb",ex:"I admire her courage."},
+   {w:"a fan base",d:"compound noun",ex:"The band has a huge fan base."},
+   {w:"talented",d:"adjective",ex:"He's the most talented player I've seen."},
+   {w:"influence",d:"noun",ex:"Her influence on music is enormous."}],
+ "10B":[
+   {w:"a crime",d:"noun",ex:"The crime shocked the whole town."},
+   {w:"a detective",d:"noun",ex:"The detective solved the case in days."},
+   {w:"to arrest",d:"verb",ex:"Police arrested two suspects."},
+   {w:"a motive",d:"noun",ex:"The police couldn't find a motive."},
+   {w:"to confess",d:"verb",ex:"He finally confessed to the theft."},
+   {w:"a trial",d:"noun",ex:"The trial lasted three weeks."},
+   {w:"a verdict",d:"noun",ex:"The jury reached a verdict at last."},
+   {w:"to solve",d:"verb",ex:"It took months to solve the mystery."},
+   {w:"an alibi",d:"noun",ex:"His alibi did not check out."}]
+};
+
+const PHRASES={
+ "1A":{title:"Talking about food preferences",items:[
+   "I'm not a big fan of spicy food.","I could eat pasta every day.","It's a bit too salty for me.",
+   "I'm trying to cut down on sugar.","That sounds delicious!","Could I have the recipe?",
+   "I'm allergic to nuts.","Help yourself to more."]},
+ "1B":{title:"Describing people",items:[
+   "She takes after her mother.","He's the kind of person who never gives up.",
+   "We get on really well.","They have a lot in common.","I'd describe him as easy-going.",
+   "She's always been there for me.","We don't always see eye to eye.","He means well."]},
+ "2A":{title:"Talking about money",items:[
+   "I'm a bit short of cash this month.","It cost a fortune.","That's a real bargain.",
+   "I'm saving up for a holiday.","Can you lend me some money?","It's not worth it.",
+   "I'd rather pay in cash.","Money's a bit tight right now."]},
+ "2B":{title:"Reacting strongly",items:[
+   "That's absolutely amazing!","I'm absolutely exhausted.","It was an incredible experience.",
+   "I can't believe it!","That's fantastic news.","I was completely shocked.",
+   "It changed my life.","I'll never forget it."]},
+ "3A":{title:"Talking about travel",items:[
+   "How long does the journey take?","We got stuck in traffic.","I'd take the train if I were you.",
+   "It's within walking distance.","We just missed the bus.","Let's take a shortcut.",
+   "The flight was delayed.","It's quicker on foot."]},
+ "3B":{title:"Challenging assumptions",items:[
+   "That's a common misconception.","You shouldn't judge by appearances.","It's not as simple as that.",
+   "I see it differently.","Let's not generalise.","To be fair, there's another side.",
+   "I used to think so too.","That's a fair point."]},
+ "4A":{title:"Being polite",items:[
+   "Would you mind keeping it down?","Sorry to bother you.","Excuse me, could I just…?",
+   "I'm afraid that's not allowed here.","Do you mind if I sit here?","No problem at all.",
+   "After you.","Thanks for letting me know."]},
+ "4B":{title:"Talking about ability",items:[
+   "I'm getting better at it.","I'm not very good at maths.","I managed to fix it in the end.",
+   "Practice makes perfect.","I'll never get the hang of it.","You're a natural!",
+   "I taught myself.","Keep it up — you're improving."]},
+ "5A":{title:"Talking about sport",items:[
+   "I'm really into football.","We won by two goals.","It was a close match.",
+   "They beat us in the final.","I try to keep fit.","Who are you supporting?",
+   "It ended in a draw.","Good game!"]},
+ "5B":{title:"Talking about friendship",items:[
+   "We go way back.","We had a falling-out.","I can always count on her.",
+   "We made up afterwards.","He's like a brother to me.","We've drifted apart a bit.",
+   "Let's stay in touch.","She's a true friend."]},
+ "6A":{title:"Talking about films",items:[
+   "What's it about?","It's set in the 1920s.","The acting was superb.",
+   "I'd give it five stars.","It's based on a true story.","The ending was a real twist.",
+   "It's worth watching.","I couldn't take my eyes off it."]},
+ "6B":{title:"Describing reactions",items:[
+   "He raised an eyebrow.","She gave me a strange look.","He nodded in agreement.",
+   "I could tell she wasn't happy.","His face lit up.","She looked away quickly.",
+   "You could see the relief.","He didn't say a word."]},
+ "7A":{title:"Talking about studying",items:[
+   "I've got a deadline coming up.","I need to revise for the exam.","I'm snowed under with work.",
+   "I'll hand it in tomorrow.","I'm taking a course in design.","It's due next week.",
+   "I passed with flying colours.","I have to catch up on reading."]},
+ "7B":{title:"Talking about homes",items:[
+   "It's small but cosy.","We're looking to move.","The rent is reasonable.",
+   "It needs a bit of doing up.","There's a lovely view.","We're settling in nicely.",
+   "It's close to everything.","We've just moved in."]},
+ "8A":{title:"Talking about work",items:[
+   "I'm applying for a new job.","The pay is decent.","It's a nine-to-five.",
+   "I work from home twice a week.","I got promoted last month.","The hours are flexible.",
+   "It's a demanding role.","I'm hoping for a pay rise."]},
+ "8B":{title:"Customer service language",items:[
+   "I'd like to make a complaint.","Could I get a refund, please?","I'm sorry for the inconvenience.",
+   "Let me sort that out for you.","Do you have the receipt?","We'll replace it free of charge.",
+   "Thank you for your patience.","Is there anything else I can help with?"]},
+ "9A":{title:"Talking about luck",items:[
+   "What a coincidence!","It was a stroke of luck.","I was in the right place at the right time.",
+   "Things turned out well.","It just happened by chance.","I can't believe my luck.",
+   "Better luck next time.","Some things are just meant to be."]},
+ "9B":{title:"Talking about technology",items:[
+   "My phone's about to die.","Have you tried turning it off and on?","The signal keeps dropping.",
+   "I need to charge it.","It crashed and I lost everything.","Don't forget to back it up.",
+   "The battery doesn't last long.","It's the latest model."]},
+ "10A":{title:"Talking about people you admire",items:[
+   "I really look up to her.","He's a real role model.","She's an inspiration to many.",
+   "His legacy lives on.","They paved the way for others.","I admire her dedication.",
+   "He never let fame change him.","She's a household name."]},
+ "10B":{title:"Talking about crime and mystery",items:[
+   "Who do you think did it?","There wasn't enough evidence.","The clues didn't add up.",
+   "He had a solid alibi.","The jury found her not guilty.","It was an open-and-shut case.",
+   "The detective cracked the case.","I didn't see that coming."]}
+};
+
+/* EXTRA GRAMMAR QUESTIONS — 3 more per lesson, with explanations. */
+const EXTRA_QUIZ={
+ "1A":[
+  {q:"My brother ___ to the gym every morning before work.",o:["is going","goes","go"],a:1,why:"A daily routine takes the present simple."},
+  {q:"Why ___ you ___ at me like that right now?",o:["do / look","are / looking","does / look"],a:1,why:"An action happening at this moment uses the present continuous."},
+  {q:"I ___ chocolate, but I'm not eating any today.",o:["am loving","love","loves"],a:1,why:"'Love' is a state verb, so it stays in the present simple."}],
+ "1B":[
+  {q:"I've decided — I ___ a doctor when I grow up.",o:["am going to be","will be","am being"],a:0,why:"A decided plan/intention uses 'be going to'."},
+  {q:"Don't worry, I'm sure everything ___ fine.",o:["is being","will be","is"],a:1,why:"A prediction with 'I'm sure' uses 'will'."},
+  {q:"We ___ dinner with friends tonight at eight.",o:["will have","are having","have"],a:1,why:"A fixed social arrangement uses the present continuous."}],
+ "2A":[
+  {q:"I ___ never ___ to Japan.",o:["have / been","did / go","am / being"],a:0,why:"Life experience up to now uses the present perfect."},
+  {q:"We ___ this flat in 2019.",o:["have rented","rented","rent"],a:1,why:"A finished action with a stated past year uses the past simple."},
+  {q:"She ___ just ___ her keys — they're not in her bag.",o:["has / lost","did / lose","is / losing"],a:0,why:"A very recent action with a present result uses the present perfect."}],
+ "2B":[
+  {q:"My eyes hurt because I ___ at a screen all day.",o:["have looked","have been looking","looked"],a:1,why:"An ongoing activity causing a present result uses present perfect continuous."},
+  {q:"They ___ together for over ten years now.",o:["have been working","have worked","work"],a:0,why:"Duration up to now ('for ten years') uses present perfect continuous."},
+  {q:"I'm covered in paint — I ___ the kitchen.",o:["painted","have been painting","paint"],a:1,why:"A recent ongoing action explaining the present state uses present perfect continuous."}],
+ "3A":[
+  {q:"This is ___ café in town.",o:["the most cheap","the cheapest","cheaper"],a:1,why:"A superlative of a short adjective: 'the cheapest'."},
+  {q:"Walking is ___ than driving for your health.",o:["gooder","more good","better"],a:2,why:"'Good' is irregular: good → better → best."},
+  {q:"The metro is ___ comfortable than the bus.",o:["more","most","much"],a:0,why:"A comparative of a long adjective uses 'more'."}],
+ "3B":[
+  {q:"She plays ___ violin beautifully.",o:["a","the","—"],a:1,why:"Musical instruments take 'the'."},
+  {q:"___ children learn languages quickly.",o:["The","A","—"],a:2,why:"A general plural statement takes no article."},
+  {q:"I'd love ___ cup of tea.",o:["a","the","—"],a:0,why:"One non-specific item takes 'a'."}],
+ "4A":[
+  {q:"You ___ smoke inside — it's against the law.",o:["mustn't","don't have to","should"],a:0,why:"A prohibition uses 'mustn't'."},
+  {q:"You ___ bring a gift; it's not necessary.",o:["mustn't","don't have to","must"],a:1,why:"Absence of obligation uses 'don't have to'."},
+  {q:"You really ___ see that film — it's brilliant.",o:["should","shouldn't","don't have to"],a:0,why:"A recommendation uses 'should'."}],
+ "4B":[
+  {q:"By next year I ___ to drive.",o:["can","could","will be able"],a:2,why:"Future ability uses 'will be able to'."},
+  {q:"Luckily, we ___ find a taxi in the rain.",o:["could","were able to","can"],a:1,why:"A specific past success uses 'were able to'."},
+  {q:"___ you swim when you were six?",o:["Can","Could","Are you able"],a:1,why:"Past general ability in a question uses 'could'."}],
+ "5A":[
+  {q:"They ___ football when it started to pour.",o:["played","were playing","had played"],a:1,why:"A background action interrupted by another uses the past continuous."},
+  {q:"She felt great because she ___ all her exams.",o:["passed","was passing","had passed"],a:2,why:"An earlier completed past action uses the past perfect."},
+  {q:"While I ___ , the doorbell rang twice.",o:["cooked","was cooking","had cooked"],a:1,why:"An ongoing action at a past moment uses the past continuous."}],
+ "5B":[
+  {q:"There ___ a cinema here, but it closed.",o:["used to be","use to be","is used to"],a:0,why:"A past situation no longer true uses 'used to be'."},
+  {q:"___ they ___ live in London?",o:["Did / use to","Did / used to","Do / use to"],a:0,why:"After 'did', use the base form 'use to'."},
+  {q:"I ___ get up early, but now I sleep in.",o:["am used to","used to","use to"],a:1,why:"A former habit that has changed uses 'used to'."}],
+ "6A":[
+  {q:"The bridge ___ in 1890.",o:["built","was built","is building"],a:1,why:"A finished past passive: was + past participle."},
+  {q:"Right now the road ___ .",o:["is repaired","is being repaired","repairs"],a:1,why:"An action in progress in the passive: is being + past participle."},
+  {q:"The results ___ tomorrow.",o:["will announce","will be announced","announce"],a:1,why:"A future passive: will be + past participle."}],
+ "6B":[
+  {q:"She's not answering — she ___ be asleep.",o:["must","can't","might"],a:2,why:"A simple possibility uses 'might'."},
+  {q:"He's smiling so much — he ___ be happy.",o:["can't","must","might not"],a:1,why:"Strong certainty from evidence uses 'must'."},
+  {q:"That ___ be the postman; it's only six a.m.",o:["must","might","can't"],a:2,why:"Near-impossibility uses 'can't'."}],
+ "7A":[
+  {q:"If it ___ tomorrow, we'll stay home.",o:["rains","will rain","rained"],a:0,why:"First conditional: if + present simple."},
+  {q:"Call me when you ___ .",o:["will arrive","arrive","arrived"],a:1,why:"After 'when', use the present, not 'will'."},
+  {q:"I won't leave before the meeting ___ .",o:["ends","will end","ended"],a:0,why:"After 'before', use the present simple."}],
+ "7B":[
+  {q:"If I ___ more time, I'd learn the piano.",o:["have","had","would have"],a:1,why:"Second conditional if-clause uses the past simple."},
+  {q:"She'd travel more if she ___ richer.",o:["was","were","is"],a:1,why:"'Were' is standard for all persons in the second conditional."},
+  {q:"What would you do if you ___ the boss?",o:["are","were","would be"],a:1,why:"An imaginary present situation uses the past simple/'were'."}],
+ "8A":[
+  {q:"She avoids ___ in public.",o:["to speak","speaking","speak"],a:1,why:"'Avoid' is followed by the -ing form."},
+  {q:"They hope ___ a new office soon.",o:["opening","to open","open"],a:1,why:"'Hope' is followed by the infinitive."},
+  {q:"I'm interested in ___ a business.",o:["start","to start","starting"],a:2,why:"After a preposition ('in') we use the -ing form."}],
+ "8B":[
+  {q:"\"We're closing.\" → They said they ___ closing.",o:["are","were","will be"],a:1,why:"Present continuous shifts back to past continuous."},
+  {q:"\"I've finished.\" → He said he ___ finished.",o:["has","had","have"],a:1,why:"Present perfect shifts to past perfect ('had finished')."},
+  {q:"\"I'll pay tomorrow.\" → She said she'd pay ___ .",o:["tomorrow","the next day","yesterday"],a:1,why:"'Tomorrow' shifts to 'the next day' in reported speech."}],
+ "9A":[
+  {q:"If she ___ harder, she would have passed.",o:["studied","had studied","studies"],a:1,why:"Third conditional if-clause uses the past perfect."},
+  {q:"We ___ missed it if you hadn't reminded me.",o:["would have","will have","had"],a:0,why:"The third-conditional main clause uses 'would have' + participle."},
+  {q:"If they ___ left earlier, they'd have caught the flight.",o:["have","had","would have"],a:1,why:"The if-clause needs the past perfect 'had left'."}],
+ "9B":[
+  {q:"I don't have ___ apps on my phone.",o:["much","many","a little"],a:1,why:"'Apps' is countable plural, so 'many'."},
+  {q:"There's only ___ storage left.",o:["a few","a little","many"],a:1,why:"'Storage' is uncountable, so 'a little'."},
+  {q:"Are there ___ messages for me?",o:["some","any","much"],a:1,why:"In a question we usually use 'any'."}],
+ "10A":[
+  {q:"The book ___ I'm reading is brilliant.",o:["who","which","whose"],a:1,why:"A thing in a defining clause uses 'which' (or 'that')."},
+  {q:"That's the teacher ___ car was stolen.",o:["who","whose","which"],a:1,why:"Possession uses 'whose'."},
+  {q:"My brother, ___ lives in Rome, is visiting.",o:["that","who","which"],a:1,why:"A non-defining clause about a person uses 'who' with commas."}],
+ "10B":[
+  {q:"You haven't seen him, ___ ?",o:["have you","haven't you","did you"],a:0,why:"A negative statement takes a positive tag: 'have you?'."},
+  {q:"Let's ask the witness, ___ ?",o:["will we","shall we","don't we"],a:1,why:"After 'Let's', the tag is 'shall we?'."},
+  {q:"He confessed, ___ ?",o:["did he","didn't he","hasn't he"],a:1,why:"A positive past-simple statement takes 'didn't he?'."}]}
+;
+
+
+/* WRITING & SPEAKING — original content for all 20 lessons.
+   writing: a task prompt + a model answer + useful linking phrases.
+   speaking: discussion questions + a role-play situation + useful phrases. */
+const WRITING={
+ "1A":{task:"Write a short paragraph (50–70 words) describing a dish you love and how it is made.",
+   model:"One of my favourite dishes is my grandmother's lentil soup. First, she chops an onion and lets it soften in a little oil. Then she adds lentils, water and a few spices, and lets everything simmer for about forty minutes. Finally, she seasons it with salt and lemon. It is simple, filling and always reminds me of home.",
+   phrases:["First, … / Then, … / After that, … / Finally, …","It is made with…","One of my favourite… is…","It reminds me of…"]},
+ "1B":{task:"Write about a member of your family (50–70 words). Describe their personality and how you get on.",
+   model:"My older brother is the most easy-going person I know. He rarely argues and always stays calm, even when I'm stressed. People say I take after him, but I'm far more stubborn. We get on really well, although we don't always see eye to eye about music. Whatever happens, I know he will always be there for me.",
+   phrases:["He/She is the kind of person who…","People say I take after…","We get on well, although…","He/She is always there for me."]},
+ "2A":{task:"Write a short post (50–70 words) giving advice on how to save money.",
+   model:"Saving money is easier than people think. The most important thing is to budget at the start of each month, not the end. Try to put a small amount aside every week, even if it feels too little to matter. Also, before you buy something, ask yourself whether it is really worth it. Small habits make a surprisingly big difference over a year.",
+   phrases:["The most important thing is to…","Try to… / Avoid …ing","Before you…, ask yourself…","… makes a big difference."]},
+ "2B":{task:"Write about an experience that changed you (50–70 words). Use strong adjectives.",
+   model:"Moving to a new city was a real turning point for me. At first I was terrified and felt completely alone. The first weeks were awful. But slowly things transformed: I made friends, found a job I loved, and grew far more confident. Looking back, I'm genuinely grateful for that difficult start, because it made me the person I am today.",
+   phrases:["… was a real turning point.","At first… , but slowly…","Looking back, I'm grateful…","It made me who I am."]},
+ "3A":{task:"Write a short review (50–70 words) of a way of travelling in your city (bus, metro, bike, etc.).",
+   model:"In my opinion, the metro is by far the best way to travel across the city. It is faster than the bus and much cheaper than a taxi. The only downside is that it gets extremely crowded during rush hour. Overall, though, if you want to avoid traffic jams and save time, the metro is hard to beat.",
+   phrases:["In my opinion, … is the best way to…","It is faster/cheaper than…","The only downside is…","Overall, …"]},
+ "3B":{task:"Write a short opinion paragraph (50–70 words): 'We should not judge people by first impressions.'",
+   model:"I strongly believe we should never judge people by first impressions. A quiet person may turn out to be the kindest in the room, while someone confident may be hiding insecurity. First impressions are often based on lazy stereotypes rather than facts. To be fair, they are sometimes useful, but in my experience the people who surprise us most are the ones we misjudged at first.",
+   phrases:["I strongly believe (that)…","… may turn out to be…","To be fair, …","In my experience, …"]},
+ "4A":{task:"Write a short email (50–70 words) politely asking a neighbour to be quieter in the evenings.",
+   model:"Hi Tom, I hope you're well. I'm writing about the noise in the evenings. I don't want to make a fuss, but it has been quite hard to sleep this week. Would you mind keeping things down a little after ten? I'd really appreciate it, and of course let me know if I'm ever too loud myself. Thanks so much, Sara",
+   phrases:["I hope you're well.","I'm writing about…","Would you mind …ing?","I'd really appreciate it."]},
+ "4B":{task:"Write about a skill you have learned (50–70 words). How did you learn it and how do you feel now?",
+   model:"Last year I finally taught myself to cook properly. At first I felt frustrated, because even simple recipes went wrong. But I was determined not to give up, so I practised every weekend. Now I feel really confident in the kitchen and can cook for friends without stress. It taught me that with patience you can achieve almost anything.",
+   phrases:["I taught myself to…","At first I felt…, but…","I was determined not to give up.","It taught me that…"]},
+ "5A":{task:"Write about a sport or game you enjoy (50–70 words). Say why you like it.",
+   model:"I'm really into basketball, both playing and watching. I love it because it keeps me fit and it's a great way to spend time with friends. There's nothing better than a close match that goes down to the final seconds. Even when we lose, I always enjoy the game. For me, taking part matters far more than winning.",
+   phrases:["I'm really into…","I love it because…","There's nothing better than…","Taking part matters more than winning."]},
+ "5B":{task:"Write about a close friend (50–70 words). How did you meet and why is the friendship important?",
+   model:"My closest friend and I go way back to our first day at school. We once had a silly falling-out and didn't speak for weeks, but we soon made up. What I value most is that I can always rely on her and she's completely honest with me. A real friend, I've learned, is someone who stays through the difficult times.",
+   phrases:["We go way back.","We had a falling-out, but…","I can always rely on…","A real friend is someone who…"]},
+ "6A":{task:"Write a short film review (50–70 words). Don't give away the ending!",
+   model:"I recently watched a thriller that I'd recommend to anyone. It's set in a small coastal town and follows a detective searching for the truth. The acting was superb and the soundtrack stayed in my head for days. Best of all, the ending had a brilliant twist I never saw coming. Without spoiling anything, it's definitely worth watching.",
+   phrases:["It's set in…","It follows…","The acting was superb.","Without spoiling anything, …"]},
+ "6B":{task:"Describe a photo of people (real or imagined) in 50–70 words. Focus on their body language.",
+   model:"In the photo, two friends are sitting on a bench. One of them is leaning back, grinning widely, clearly relaxed and happy. The other is glancing away, arms folded, and seems a little uncomfortable. You can tell from their body language that they don't share the same mood. It's a simple image, but it says a great deal without a single word.",
+   phrases:["In the photo, … is/are …ing.","You can tell from their body language that…","He/She seems…","It says a great deal without words."]},
+ "7A":{task:"Write a short message (50–70 words) to a friend about your studies and a deadline.",
+   model:"Hey! Sorry I've been quiet — I'm completely snowed under with work. I've got a huge assignment due on Friday and I really need to revise for two exams as well. As soon as I hand everything in, I promise I'll be free. Let's meet up at the weekend to celebrate. I can't wait for the term to be over!",
+   phrases:["I'm snowed under with…","I've got a … due on …","As soon as I…, I'll…","I can't wait for … to be over."]},
+ "7B":{task:"Write a description (50–70 words) of your ideal home.",
+   model:"If I could choose any home, it would be a small but cosy cottage near the sea. It wouldn't need to be spacious; I'd rather have a warm kitchen and a window with a beautiful view. I'd love a quiet neighbourhood where you know your neighbours. For me, a home isn't about size at all — it's about the people in it.",
+   phrases:["If I could choose…, it would be…","It wouldn't need to be…","I'd love a … where…","A home isn't about… , it's about…"]},
+ "8A":{task:"Write a short cover note (50–70 words) for a job you'd love to apply for.",
+   model:"Dear Hiring Manager, I am writing to apply for the marketing role advertised on your website. I have two years' experience and I'm confident I could bring fresh ideas to your team. I'm a hard-working, reliable person who enjoys a challenge, and I would welcome the chance to discuss the position with you. Thank you for considering my application. Best regards, Alex",
+   phrases:["I am writing to apply for…","I have … experience in…","I'm confident I could…","Thank you for considering my application."]},
+ "8B":{task:"Write a short email of complaint (50–70 words) about poor service, but stay polite.",
+   model:"Dear Sir or Madam, I am writing to express my disappointment with a recent order. The item arrived two weeks late and was the wrong size. I would be grateful if you could either send a replacement or offer a full refund. I have always been happy with your service in the past, so I hope this can be resolved quickly. Yours faithfully, J. Lee",
+   phrases:["I am writing to express my disappointment…","The … arrived late / was faulty.","I would be grateful if you could…","I hope this can be resolved quickly."]},
+ "9A":{task:"Write about a lucky moment in your life (50–70 words).",
+   model:"One of the luckiest moments of my life happened completely by chance. I overslept and missed my usual train, but on the next one I met someone who would become a close friend. What a coincidence it was! Looking back, I realise that the worst piece of bad luck turned out to be the best thing that ever happened to me.",
+   phrases:["… happened completely by chance.","What a coincidence!","Looking back, I realise…","It turned out to be the best thing."]},
+ "9B":{task:"Write a short post (50–70 words) about how technology affects your daily life.",
+   model:"Technology runs almost every part of my day. The moment I wake up, I check my phone, and I rely on dozens of apps to work and stay in touch. Honestly, when the battery dies or the signal drops, I feel a little lost. The power cut last winter taught me something important: sometimes it's good to switch everything off.",
+   phrases:["Technology runs … of my day.","I rely on … to…","When …, I feel…","It taught me that…"]},
+ "10A":{task:"Write about a person you admire (50–70 words). Explain why they inspire you.",
+   model:"The person I admire most is a teacher I had at school. She wasn't famous and never won any prizes, but she believed in every student, including me. She inspired me to work hard and to be kind. Years later, I still follow her advice. To me, her real legacy isn't a title — it's all the people she encouraged.",
+   phrases:["The person I admire most is…","He/She inspired me to…","I still follow his/her advice.","Their real legacy is…"]},
+ "10B":{task:"Write the opening of a short mystery story (50–70 words). End on a question.",
+   model:"The detective stood in the silent library, certain that something didn't add up. Every suspect had an alibi; all the evidence pointed elsewhere. Yet the clock in the photograph showed half past eight, not nine, as the witness had sworn. One tiny detail, and the whole case suddenly looked different. If the witness was wrong about the time, what else had she got wrong?",
+   phrases:["… stood there, certain that…","Something didn't add up.","All the evidence pointed to…","If …, what else …?"]}
+};
+
+const SPEAKING={
+ "1A":{questions:["What did you eat for breakfast today?","Do you prefer cooking or eating out? Why?","What's a dish from your country a visitor should try?","Is there any food you really can't stand?"],
+   roleplay:"You are in a café with a friend. One of you is very hungry; the other is on a strict diet. Decide together what to order.",
+   phrases:["I could eat … all day.","I'm not a big fan of…","Why don't we try…?","That sounds delicious."]},
+ "1B":{questions:["Who are you closest to in your family?","Who do you take after — and how?","Do you have a big or small family?","What makes someone a good parent?"],
+   roleplay:"Introduce a member of your family to a new friend. Describe their personality and a funny story about them.",
+   phrases:["I take after my…","He/She is the kind of person who…","We get on really well.","Believe it or not, …"]},
+ "2A":{questions:["Are you a spender or a saver?","What's the best way to save money?","What was the last thing you bought?","Is it ever worth paying more for quality?"],
+   roleplay:"You and a friend are planning a trip but have a small budget. Agree on where to save money and where to spend it.",
+   phrases:["I'm more of a saver.","It's not worth it.","Let's cut down on…","That's a real bargain."]},
+ "2B":{questions:["Describe an experience that changed you.","What's the most amazing place you've ever visited?","Have you ever felt absolutely exhausted? When?","What makes a holiday unforgettable?"],
+   roleplay:"Tell a friend about the best (or worst) experience of your year. Your friend asks follow-up questions.",
+   phrases:["It was a real turning point.","I was absolutely…","You'll never believe what happened.","It changed my life."]},
+ "3A":{questions:["How do you usually get to work or school?","What's the traffic like in your city?","Do you prefer public transport or driving?","What would make travel in your city better?"],
+   roleplay:"You need to get across the city quickly for an interview. Discuss the options with a friend and choose the fastest.",
+   phrases:["It's quicker to…","We'd get stuck in traffic.","If I were you, I'd…","Let's take a shortcut."]},
+ "3B":{questions:["Have you ever judged someone wrongly at first?","What's a common stereotype you disagree with?","Is it fair to generalise about groups of people?","How can we be more open-minded?"],
+   roleplay:"A friend has made a sweeping generalisation about a group of people. Politely challenge it and explain why.",
+   phrases:["That's a common misconception.","Let's not generalise.","To be fair, …","I see it differently."]},
+ "4A":{questions:["What are good manners when using a phone in public?","Is it rude to check your phone at dinner?","How have manners changed since your grandparents' time?","What behaviour annoys you most?"],
+   roleplay:"Someone is talking loudly on the phone on a quiet train. Politely ask them to lower their voice.",
+   phrases:["Would you mind …ing?","Sorry to bother you, but…","I'm afraid that's not allowed here.","No problem at all."]},
+ "4B":{questions:["What skill would you most like to learn?","What's something you learned as an adult?","Were you ever afraid to try something new?","What advice would you give a beginner?"],
+   roleplay:"A friend wants to give up learning something difficult. Encourage them and share how you learned a skill.",
+   phrases:["Don't give up!","I managed to learn it by…","Practice makes perfect.","You're getting better all the time."]},
+ "5A":{questions:["What sports do you enjoy playing or watching?","Is winning the most important thing in sport?","Did you play any sport as a child?","Why do people get so passionate about their teams?"],
+   roleplay:"You support rival teams. Have a friendly argument about which team is better.",
+   phrases:["I'm really into…","We beat you last time!","It was a close match.","May the best team win."]},
+ "5B":{questions:["How did you meet your best friend?","What makes a good friend?","Have you ever fallen out with a friend and made up?","Is it possible to stay friends for life?"],
+   roleplay:"You've drifted apart from an old friend. Call them to reconnect and suggest meeting up.",
+   phrases:["We go way back.","It's been far too long.","Let's stay in touch.","I really value our friendship."]},
+ "6A":{questions:["What's the best film you've seen recently?","Do you prefer the cinema or watching at home?","What kind of films do you avoid?","Are remakes ever as good as the original?"],
+   roleplay:"Recommend a film to a friend without spoiling the ending. Convince them to watch it.",
+   phrases:["You have to see it!","It's set in…","The acting is superb.","Without giving anything away, …"]},
+ "6B":{questions:["Can you usually tell how someone feels from their face?","What body language shows someone is nervous?","Do gestures mean the same in every culture?","Is it polite to make eye contact where you live?"],
+   roleplay:"Describe a person across the room to a friend, using only their body language and appearance.",
+   phrases:["You can tell he/she is…","He/She keeps …ing.","Judging by their face, …","It's hard to say, but…"]},
+ "7A":{questions:["What are you studying or learning now?","How do you cope with deadlines?","What's the best way to revise?","Should education be free for everyone?"],
+   roleplay:"A classmate is panicking about an exam. Calm them down and share your study tips.",
+   phrases:["Don't panic.","What works for me is…","Try to take it one step at a time.","You've got this."]},
+ "7B":{questions:["Describe the home you live in now.","Would you rather live in the city or the countryside?","What does 'home' mean to you?","If money were no object, where would you live?"],
+   roleplay:"You and a flatmate are looking for a new place. Discuss what matters most: size, location or price.",
+   phrases:["I'd rather have…","For me, the most important thing is…","If money were no object, I'd…","It's small but cosy."]},
+ "8A":{questions:["What's your dream job?","What matters more: salary or job satisfaction?","Would you prefer to work from home or in an office?","What makes a good boss?"],
+   roleplay:"You're at a job interview. One of you is the interviewer; the other answers questions about their experience.",
+   phrases:["I have experience in…","I'm a hard-working, reliable person.","I'd welcome the chance to…","Why are you interested in this role?"]},
+ "8B":{questions:["What's the best customer service you've had?","Have you ever made a complaint? What happened?","Is the customer always right?","How should staff handle an angry customer?"],
+   roleplay:"You bought something faulty. One of you is the customer; the other is the shop assistant handling the complaint.",
+   phrases:["I'd like to make a complaint.","I'm sorry for the inconvenience.","Could I get a refund?","Let me sort that out for you."]},
+ "9A":{questions:["Tell us about a lucky moment in your life.","Do you believe in luck or hard work?","Have you ever met someone by chance?","Is it lucky or unlucky to be superstitious?"],
+   roleplay:"Tell a friend an amazing 'small world' coincidence story. Your friend reacts and shares one too.",
+   phrases:["What a coincidence!","It was a stroke of luck.","You'll never guess who I met.","I couldn't believe my luck."]},
+ "9B":{questions:["How many devices do you use every day?","Could you live a week without your phone?","Has technology made life better or worse?","What gadget could you not live without?"],
+   roleplay:"Your friend is addicted to their phone. Suggest a 'tech-free' day and persuade them to try it.",
+   phrases:["My battery's about to die.","I'm a bit addicted, to be honest.","Why don't we switch off for a day?","It's the latest model."]},
+ "10A":{questions:["Who do you look up to and why?","Should we have heroes or role models?","Does fame change people?","What kind of legacy would you like to leave?"],
+   roleplay:"Introduce someone you admire to the group as if giving a short award speech.",
+   phrases:["The person I admire most is…","He/She inspired a whole generation.","I really look up to…","Their legacy lives on."]},
+ "10B":{questions:["Do you enjoy crime or mystery stories?","What makes a good detective?","Have you ever solved a small mystery yourself?","Should the punishment always fit the crime?"],
+   roleplay:"You are detectives discussing a case. Look at the 'clues' and decide together who is guilty.",
+   phrases:["Who do you think did it?","The clues don't add up.","He had a solid alibi.","I didn't see that coming."]}
+};
+
+
+/* GRAMMAR BANK — detailed original explanations, keyed by lesson id.
+   Each: form, use (bullets), examples, and a common mistake. All original. */
+const GRAMMAR_BANK={
+ "1A":{topic:"Present Simple & Present Continuous",
+  form:"Present simple: I/you/we/they + base verb; he/she/it + verb+s. Present continuous: am/is/are + verb+ing.",
+  use:["Present simple — habits, routines and permanent facts: <i>I work in a bank. Water boils at 100°C.</i>",
+       "Present continuous — actions happening now or temporary situations: <i>I'm working from home this week.</i>",
+       "State verbs (<i>know, like, want, believe, belong</i>) are normally NOT used in the continuous."],
+  examples:["She usually drinks tea, but today she's drinking coffee.","Listen — someone is knocking at the door.","I don't understand this question."],
+  mistake:"✗ <i>I am knowing the answer.</i>  ✓ <i>I know the answer.</i> (State verbs stay in the simple.)"},
+ "1B":{topic:"Future Forms: going to, will, present continuous",
+  form:"be going to + base verb · will/won't + base verb · am/is/are + verb+ing (for arrangements).",
+  use:["<b>be going to</b> — plans and intentions decided before now: <i>I'm going to study medicine.</i>",
+       "<b>be going to</b> — predictions based on present evidence: <i>Look at those clouds — it's going to rain.</i>",
+       "<b>will</b> — instant decisions, offers, promises and predictions (opinions): <i>I'll help you. I think it'll be fine.</i>",
+       "<b>Present continuous</b> — fixed arrangements with a time/place: <i>We're meeting at eight.</i>"],
+  examples:["I've decided — I'm going to look for a new job.","Don't worry, I'll call you later.","She's flying to Rome on Friday."],
+  mistake:"✗ <i>I will meet my friends tonight (it's arranged).</i>  ✓ <i>I'm meeting my friends tonight.</i>"},
+ "2A":{topic:"Present Perfect & Past Simple",
+  form:"Present perfect: have/has + past participle. Past simple: regular verb+ed / irregular form.",
+  use:["<b>Present perfect</b> — past actions with no specific time, or with a result now: <i>I've lost my keys.</i>",
+       "<b>Present perfect</b> — life experience (often with <i>ever/never</i>): <i>Have you ever been abroad?</i>",
+       "<b>Past simple</b> — finished actions at a definite past time: <i>I lost them yesterday.</i>",
+       "Time words: present perfect + <i>just, already, yet, ever, never</i>; past simple + <i>yesterday, ago, in 2019, last week</i>."],
+  examples:["I've already eaten, thanks.","We visited Paris three years ago.","Have you finished yet?"],
+  mistake:"✗ <i>I have seen him yesterday.</i>  ✓ <i>I saw him yesterday.</i> (Definite past time → past simple.)"},
+ "2B":{topic:"Present Perfect Continuous",
+  form:"have/has + been + verb+ing.",
+  use:["Stresses the <b>duration</b> of an activity that started in the past and continues (or has just stopped): <i>I've been studying for three hours.</i>",
+       "Often used with <i>for</i> and <i>since</i>: <i>She's been waiting since noon.</i>",
+       "Compare: present perfect stresses the <b>result</b> (<i>I've written three emails</i>); present perfect continuous stresses the <b>activity</b> (<i>I've been writing emails all morning</i>)."],
+  examples:["My eyes hurt because I've been reading all day.","How long have you been learning English?","It's been raining since this morning."],
+  mistake:"✗ <i>I am studying English for two years.</i>  ✓ <i>I've been studying English for two years.</i>"},
+ "3A":{topic:"Comparatives & Superlatives",
+  form:"Short adj: +er / the +est (fast→faster→fastest). Long adj: more / the most (modern→more modern→the most modern).",
+  use:["Comparatives compare <b>two</b> things, usually with <i>than</i>: <i>The train is faster than the bus.</i>",
+       "Superlatives compare <b>three or more</b>, usually with <i>the</i>: <i>It's the fastest train in Europe.</i>",
+       "Irregulars: <i>good→better→best</i>, <i>bad→worse→worst</i>, <i>far→further→furthest</i>.",
+       "Use <i>(not) as … as</i> for equality: <i>The bus isn't as fast as the train.</i>"],
+  examples:["This is the cheapest café in town.","Cycling is better for you than driving.","She's more confident than her sister."],
+  mistake:"✗ <i>It's more cheaper.</i>  ✓ <i>It's cheaper.</i> (Never use 'more' with an -er form.)"},
+ "3B":{topic:"Articles: a/an, the, no article",
+  form:"a/an + singular countable (first mention). the + specific/known noun. no article + general plural/uncountable.",
+  use:["<b>a/an</b> — one non-specific thing, first mention: <i>I saw a film last night.</i> (an before a vowel sound)",
+       "<b>the</b> — specific, unique or already mentioned: <i>The film was great. The sun is bright.</i>",
+       "<b>No article</b> — things in general (plural/uncountable), most names, meals, languages: <i>Dogs are loyal. Honesty matters.</i>",
+       "<b>the</b> with musical instruments (<i>play the piano</i>) but not sports (<i>play tennis</i>)."],
+  examples:["I'd like a coffee, please.","Can you close the door?","Children learn languages quickly."],
+  mistake:"✗ <i>The honesty is important.</i>  ✓ <i>Honesty is important.</i> (Abstract nouns in general take no article.)"},
+ "4A":{topic:"Obligation: have to, must, should",
+  form:"have to / must + base verb · should + base verb · don't have to / mustn't + base verb.",
+  use:["<b>have to / must</b> — strong obligation or necessity: <i>You must wear a seatbelt.</i>",
+       "<b>should / shouldn't</b> — advice and recommendations: <i>You should rest.</i>",
+       "<b>don't have to</b> — NO obligation (it's optional): <i>You don't have to come.</i>",
+       "<b>mustn't</b> — prohibition (it's not allowed): <i>You mustn't smoke here.</i>"],
+  examples:["I have to work on Saturday.","You should see a doctor.","You don't have to pay — it's free."],
+  mistake:"✗ <i>You mustn't pay, it's optional.</i>  ✓ <i>You don't have to pay.</i> (mustn't = forbidden, not optional.)"},
+ "4B":{topic:"Ability: can, could, be able to",
+  form:"can / can't + base · could / couldn't + base · am/is/are/was/will be able to + base.",
+  use:["<b>can</b> — present ability: <i>I can swim.</i>",
+       "<b>could</b> — general ability in the past: <i>I could read at four.</i>",
+       "<b>was/were able to</b> — a specific past success (managed to): <i>The fire was bad, but we were able to escape.</i>",
+       "<b>be able to</b> — used where can/could can't be: future (<i>will be able to</i>), perfect, after modals."],
+  examples:["Can you help me?","She could play chess as a child.","After the course you'll be able to drive."],
+  mistake:"✗ <i>I could fix it yesterday (one specific time).</i>  ✓ <i>I was able to fix it yesterday.</i>"},
+ "5A":{topic:"Past Tenses: simple, continuous, perfect",
+  form:"Past simple: verb+ed/irregular. Past continuous: was/were + verb+ing. Past perfect: had + past participle.",
+  use:["<b>Past simple</b> — completed actions in order: <i>I woke up, got dressed and left.</i>",
+       "<b>Past continuous</b> — a longer background action, often interrupted: <i>I was sleeping when the phone rang.</i>",
+       "<b>Past perfect</b> — an action that happened <b>before</b> another past action: <i>When we arrived, the film had started.</i>"],
+  examples:["She was cooking when I got home.","By midnight, everyone had left.","We played, then we went home."],
+  mistake:"✗ <i>When I arrived, the train left.</i>  ✓ <i>When I arrived, the train had (already) left.</i> (Earlier past → past perfect.)"},
+ "5B":{topic:"used to & past habits",
+  form:"used to + base verb (affirmative) · did + use to + base (questions/negatives).",
+  use:["<b>used to</b> — repeated past habits or long states that are no longer true: <i>I used to play football.</i>",
+       "For present habits, use the present simple with <i>usually</i>: <i>I usually walk to work.</i>",
+       "Don't confuse with <b>be used to + -ing</b> (= be accustomed to): <i>I'm used to getting up early.</i>"],
+  examples:["We used to live by the sea.","Did you use to have long hair?","She didn't use to like coffee."],
+  mistake:"✗ <i>I used to playing tennis.</i>  ✓ <i>I used to play tennis.</i> (used to + base verb.)"},
+ "6A":{topic:"The Passive (all tenses)",
+  form:"the correct tense of <b>be</b> + past participle. (by + agent, if needed.)",
+  use:["Use the passive when the action matters more than who does it, or the doer is unknown/obvious: <i>The bridge was built in 1890.</i>",
+       "Present simple passive: <i>is/are done</i>. Past: <i>was/were done</i>. Present continuous: <i>is being done</i>. Present perfect: <i>has been done</i>. Future: <i>will be done</i>.",
+       "Add the doer with <i>by</i> only if it's important: <i>The book was written by a teenager.</i>"],
+  examples:["English is spoken here.","The car is being repaired.","The results will be announced tomorrow."],
+  mistake:"✗ <i>The house was build last year.</i>  ✓ <i>The house was built last year.</i> (Use the past participle, not the base verb.)"},
+ "6B":{topic:"Modals of Deduction",
+  form:"must / might / could / may / can't + base verb (present).",
+  use:["<b>must</b> — you're almost certain something IS true (logical conclusion): <i>The lights are on — she must be home.</i>",
+       "<b>might / could / may</b> — it's possible: <i>He might be stuck in traffic.</i>",
+       "<b>can't</b> — you're almost certain something is NOT true: <i>That can't be John — he's abroad.</i>"],
+  examples:["You've worked all day — you must be tired.","She's not answering; she might be busy.","It can't be true!"],
+  mistake:"✗ <i>He mustn't be at home (deduction).</i>  ✓ <i>He can't be at home.</i> (For 'I'm sure it's false', use can't.)"},
+ "7A":{topic:"First Conditional & Future Time Clauses",
+  form:"if + present simple, will/won't + base verb. After when/until/as soon as/before → present, not will.",
+  use:["<b>First conditional</b> — real, likely future situations: <i>If it rains, I'll stay home.</i>",
+       "The two halves can swap order (no comma when 'if' is in the middle): <i>I'll stay home if it rains.</i>",
+       "After <i>when, until, as soon as, before, after</i>, use the present simple even though the meaning is future."],
+  examples:["If you study, you'll pass.","I'll call you when I arrive.","We won't start until everyone is here."],
+  mistake:"✗ <i>I'll call you when I will arrive.</i>  ✓ <i>… when I arrive.</i>"},
+ "7B":{topic:"Second Conditional",
+  form:"if + past simple, would/wouldn't + base verb. ('were' for all persons in formal style.)",
+  use:["For imaginary, unreal or unlikely present/future situations: <i>If I won the lottery, I'd travel the world.</i>",
+       "The past tense here does NOT mean past time — it signals 'imaginary'.",
+       "Use <i>If I were you, …</i> to give advice."],
+  examples:["If I had more time, I'd learn the piano.","What would you do if you were the boss?","If I were you, I'd take the job."],
+  mistake:"✗ <i>If I would have money, I'd travel.</i>  ✓ <i>If I had money, I'd travel.</i> (No 'would' in the if-clause.)"},
+ "8A":{topic:"Gerunds & Infinitives",
+  form:"verb + -ing (gerund) OR verb + to + base (infinitive), depending on the first verb.",
+  use:["<b>-ing</b> after: <i>enjoy, finish, avoid, mind, suggest, can't stand, look forward to</i>.",
+       "<b>to + base</b> after: <i>want, decide, hope, need, promise, offer, agree, would like</i>.",
+       "Always use <b>-ing</b> after a preposition: <i>good at cooking, interested in learning</i>.",
+       "A few verbs take both with little change (<i>start, begin, continue</i>)."],
+  examples:["I enjoy reading.","She decided to leave.","He's keen on swimming."],
+  mistake:"✗ <i>I'm interested in to learn.</i>  ✓ <i>I'm interested in learning.</i> (Preposition + -ing.)"},
+ "8B":{topic:"Reported Speech",
+  form:"reporting verb (said/told) + (that) + clause with tenses shifted back.",
+  use:["Tenses usually move 'one step back': present→past, past→past perfect, will→would, can→could, am/is/are→was/were.",
+       "Pronouns and time/place words change too: <i>I→he, tomorrow→the next day, here→there, this→that</i>.",
+       "<i>say</i> needs no object; <i>tell</i> needs one: <i>He said (that)… / He told me (that)…</i>"],
+  examples:["\"I'm tired.\" → She said she was tired.","\"I'll come.\" → He said he would come.","\"I can swim.\" → She said she could swim."],
+  mistake:"✗ <i>He said me he was late.</i>  ✓ <i>He told me he was late.</i> / <i>He said he was late.</i>"},
+ "9A":{topic:"Third Conditional",
+  form:"if + past perfect, would have + past participle.",
+  use:["For imaginary situations in the PAST — things that did NOT happen: <i>If I had left earlier, I would have caught the train.</i> (But I didn't leave earlier, so I missed it.)",
+       "It expresses regret or criticism about the past.",
+       "Contractions: <i>I'd have</i> = I would have; <i>If I'd known</i> = if I had known."],
+  examples:["If she had studied, she would have passed.","I wouldn't have helped if you hadn't asked.","If we'd had a map, we wouldn't have got lost."],
+  mistake:"✗ <i>If I would have known…</i>  ✓ <i>If I had known…</i> (No 'would' in the if-clause.)"},
+ "9B":{topic:"Quantifiers",
+  form:"much/little + uncountable · many/few + countable plural · some/any/a lot of/plenty of.",
+  use:["<b>much / a little / little</b> — with uncountable nouns: <i>much time, a little money</i>.",
+       "<b>many / a few / few</b> — with countable plurals: <i>many people, a few ideas</i>.",
+       "<b>some</b> — usually in affirmatives and offers; <b>any</b> — usually in questions and negatives.",
+       "<b>a lot of / lots of / plenty of</b> — work with both countable and uncountable."],
+  examples:["There isn't much milk left.","How many emails did you get?","Would you like some tea?"],
+  mistake:"✗ <i>I don't have many money.</i>  ✓ <i>I don't have much money.</i> (Money is uncountable.)"},
+ "10A":{topic:"Relative Clauses",
+  form:"defining: noun + who/which/that/where/whose + clause (no commas). non-defining: noun, who/which …, (with commas).",
+  use:["<b>Defining</b> clauses give essential information (which one?): <i>The man who called is my boss.</i> No commas.",
+       "<b>Non-defining</b> clauses add extra, non-essential information: <i>My boss, who is 50, called.</i> With commas.",
+       "<i>who</i> = people, <i>which</i> = things, <i>that</i> = people/things (defining only), <i>where</i> = places, <i>whose</i> = possession."],
+  examples:["That's the café where we met.","She's the woman whose car was stolen.","My phone, which is old, still works."],
+  mistake:"✗ <i>My brother that lives in Rome…</i> (non-defining)  ✓ <i>My brother, who lives in Rome, …</i>"},
+ "10B":{topic:"Question Tags",
+  form:"statement + short tag (auxiliary + pronoun), opposite in meaning to the statement.",
+  use:["Positive statement → negative tag: <i>You're coming, aren't you?</i>",
+       "Negative statement → positive tag: <i>He isn't here, is he?</i>",
+       "The tag repeats the auxiliary; if there's none, use <i>do/does/did</i>: <i>You like tea, don't you?</i>",
+       "Rising intonation = a real question; falling = expecting agreement."],
+  examples:["She's a doctor, isn't she?","They didn't call, did they?","Let's go, shall we?"],
+  mistake:"✗ <i>You're tired, isn't it?</i>  ✓ <i>You're tired, aren't you?</i> (The tag matches the subject and verb.)"}
+};
+
+/* UNIT TESTS — a mixed end-of-unit test for each unit (key = unit id number).
+   6 questions each, mixing grammar, vocabulary and usage from both lessons.
+   All original. */
+const UNIT_TESTS={
+ 1:[
+  {q:"Right now, the children ___ in the garden.",o:["play","are playing","plays"],a:1},
+  {q:"Water ___ at 100 degrees.",o:["is boiling","boils","boil"],a:1},
+  {q:"I've decided — I ___ visit my aunt this weekend.",o:["will","am going to","visit"],a:1},
+  {q:"She's calm and rarely argues. She's very ___ .",o:["stubborn","easy-going","bossy"],a:1},
+  {q:"To ___ vegetables means to cut them into small pieces.",o:["chop","season","grill"],a:0},
+  {q:"Choose the natural reply: \"This soup is delicious!\" — \"___\"",o:["Help yourself to more.","I'm broke.","It can't be true."],a:0}],
+ 2:[
+  {q:"I ___ my keys, so I can't get in.",o:["lost","have lost","was losing"],a:1},
+  {q:"They ___ that house in 2019.",o:["have bought","bought","buy"],a:1},
+  {q:"My eyes hurt — I ___ at a screen all day.",o:["have looked","have been looking","looked"],a:1},
+  {q:"If something is very surprising and positive, you might say it's ___ .",o:["awful","amazing","tiny"],a:1},
+  {q:"To put money aside for the future is to ___ .",o:["waste it","save up","owe it"],a:1},
+  {q:"\"I can't afford it\" means:",o:["I have enough money","I don't have enough money","I already paid"],a:1}],
+ 3:[
+  {q:"The train is ___ than the bus.",o:["more fast","faster","fastest"],a:1},
+  {q:"This is ___ café in the area.",o:["the cheapest","cheaper","most cheap"],a:0},
+  {q:"I'd like ___ apple, please.",o:["a","an","the"],a:1},
+  {q:"___ children learn languages quickly.",o:["The","A","—"],a:2},
+  {q:"If you get ___ , you are unable to move forward in traffic.",o:["a detour","stuck","a shortcut"],a:1},
+  {q:"Politely challenge a generalisation: \"___\"",o:["That's a common misconception.","You're completely wrong.","I don't care."],a:0}],
+ 4:[
+  {q:"You ___ wear a seatbelt — it's the law.",o:["should","must","don't have to"],a:1},
+  {q:"It's free, so you ___ pay.",o:["mustn't","don't have to","must"],a:1},
+  {q:"When I was a child I ___ swim very well.",o:["can","could","am able to"],a:1},
+  {q:"After this course you ___ speak confidently.",o:["can","could","will be able to"],a:2},
+  {q:"Checking your phone constantly at dinner is considered ___ .",o:["polite","rude","considerate"],a:1},
+  {q:"Polite request to a noisy neighbour: \"___\"",o:["Would you mind keeping it down?","Be quiet now!","I'm calling the police."],a:0}],
+ 5:[
+  {q:"I ___ football when it started to rain.",o:["played","was playing","had played"],a:1},
+  {q:"By the time we arrived, the match ___ .",o:["finished","had finished","was finishing"],a:1},
+  {q:"We ___ play together every weekend as kids.",o:["use to","used to","are used to"],a:1},
+  {q:"A game that ends with equal scores is a ___ .",o:["draw","win","loss"],a:0},
+  {q:"To ___ someone means to defeat them.",o:["beat","train","lose"],a:0},
+  {q:"\"We go way back\" means:",o:["We just met","We've known each other a long time","We argue a lot"],a:1}],
+ 6:[
+  {q:"The bridge ___ in 1890.",o:["built","was built","is building"],a:1},
+  {q:"The road ___ at the moment.",o:["is repaired","is being repaired","repairs"],a:1},
+  {q:"The lights are off — they ___ be out.",o:["can't","must","might not"],a:1},
+  {q:"He isn't answering; he ___ be busy.",o:["can't","must","might"],a:2},
+  {q:"The story a film tells is called the ___ .",o:["plot","cast","scene"],a:0},
+  {q:"If someone ___ , they make a face showing they are unhappy or confused.",o:["grins","frowns","waves"],a:1}],
+ 7:[
+  {q:"If it ___ tomorrow, we'll stay home.",o:["rains","will rain","rained"],a:0},
+  {q:"I'll call you when I ___ home.",o:["will get","get","got"],a:1},
+  {q:"If I ___ rich, I'd buy a big house.",o:["was","were","am"],a:1},
+  {q:"What would you do if you ___ the lottery?",o:["win","won","will win"],a:1},
+  {q:"The day you must finish and submit work is the ___ .",o:["term","deadline","lecture"],a:1},
+  {q:"A small, warm and comfortable home is ___ .",o:["spacious","cosy","furnished"],a:1}],
+ 8:[
+  {q:"I enjoy ___ with a team.",o:["to work","working","work"],a:1},
+  {q:"She decided ___ for the job.",o:["applying","to apply","apply"],a:1},
+  {q:"\"I'm busy.\" → He said he ___ busy.",o:["is","was","has been"],a:1},
+  {q:"\"I'll call you.\" → She said she ___ call me.",o:["will","would","can"],a:1},
+  {q:"The money you earn from a job is your ___ .",o:["salary","refund","receipt"],a:0},
+  {q:"Polite customer-service line: \"___\"",o:["That's your problem.","I'm sorry for the inconvenience.","No refunds ever."],a:1}],
+ 9:[
+  {q:"If I ___ earlier, I would have caught the bus.",o:["had left","left","leave"],a:0},
+  {q:"She ___ won if she had tried harder.",o:["would have","will have","had"],a:0},
+  {q:"There isn't ___ battery left.",o:["many","much","few"],a:1},
+  {q:"How ___ devices do you own?",o:["much","many","little"],a:1},
+  {q:"An unexpected, fortunate event is a ___ .",o:["coincidence","mistake","deadline"],a:0},
+  {q:"\"My phone's about to die\" means:",o:["the phone is broken","the battery is nearly empty","the phone is lost"],a:1}],
+ 10:[
+  {q:"That's the woman ___ wrote the book.",o:["which","who","whose"],a:1},
+  {q:"My phone, ___ is old, still works.",o:["that","which","who"],a:1},
+  {q:"She's a detective, ___ ?",o:["is she","isn't she","doesn't she"],a:1},
+  {q:"They didn't see anything, ___ ?",o:["did they","didn't they","do they"],a:0},
+  {q:"A person the police think may have committed a crime is a ___ .",o:["witness","suspect","detective"],a:1},
+  {q:"Someone you admire and try to be like is a ___ .",o:["role model","fan","rival"],a:0}]
+};
+
+/* =========================================================
+   STATE & PERSISTENCE (localStorage — works when the file is
+   hosted or opened locally; safely ignored if unavailable).
+========================================================= */
+const STORE_KEY="englishflow_v2";
+let state={done:{},streak:0,lastDay:null,best:{},unitTest:{}}; // done["1A"]=true; unitTest[1]=6
+function loadState(){
+  try{const raw=localStorage.getItem(STORE_KEY);if(raw)state=Object.assign(state,JSON.parse(raw));}catch(e){}
+}
+function saveState(){
+  try{localStorage.setItem(STORE_KEY,JSON.stringify(state));}catch(e){}
+}
+function todayStr(){return new Date().toISOString().slice(0,10);}
+function touchStreak(){
+  const t=todayStr();
+  if(state.lastDay===t) return;
+  const y=new Date(Date.now()-86400000).toISOString().slice(0,10);
+  state.streak=(state.lastDay===y)?state.streak+1:1;
+  state.lastDay=t; saveState();
+}
+
+let cur={u:0,l:0,tab:'vocab',fcIndex:0};
+
+/* ---------- HELPERS ---------- */
+function totalLessons(){return UNITS.reduce((n,u)=>n+u.lessons.length,0);}
+function doneCount(){return Object.values(state.done).filter(Boolean).length;}
+function lessonById(id){for(const u of UNITS)for(const l of u.lessons)if(l.id===id)return l;return null;}
+function unitIndexOf(id){return UNITS.findIndex(u=>u.lessons.some(l=>l.id===id));}
+
+function updateStats(){
+  const dc=doneCount(),tot=totalLessons();
+  document.getElementById('stDone').textContent=dc;
+  document.getElementById('stTotal').textContent=tot;
+  document.getElementById('stPct').textContent=Math.round(dc/tot*100)+'%';
+  document.getElementById('stStreak').textContent=state.streak;
+  renderAchievements();
+}
+
+/* ---------- ACHIEVEMENTS ---------- */
+const ACHS=[
+  {id:'first',emo:'🌱',label:'First lesson',test:()=>doneCount()>=1},
+  {id:'five',emo:'⭐',label:'5 lessons',test:()=>doneCount()>=5},
+  {id:'half',emo:'🔥',label:'Halfway',test:()=>doneCount()>=10},
+  {id:'all',emo:'🏆',label:'Course complete',test:()=>doneCount()>=totalLessons()},
+  {id:'streak3',emo:'📅',label:'3-day streak',test:()=>state.streak>=3},
+  {id:'perfect',emo:'💯',label:'Perfect quiz',test:()=>Object.values(state.best||{}).some(v=>v>=3)},
+];
+function renderAchievements(){
+  const strip=document.getElementById('achStrip');
+  strip.innerHTML=ACHS.map(a=>{
+    const got=a.test();
+    return `<div class="ach ${got?'earned':''}"><span class="emo">${a.emo}</span>${a.label}</div>`;
+  }).join('');
+}
+
+/* ---------- DAILY SUGGESTION ---------- */
+function setDaily(){
+  let target=null;
+  for(const u of UNITS){for(const l of u.lessons){if(!state.done[l.id]){target=l;break;}}if(target)break;}
+  const box=document.getElementById('dailyBox');
+  if(!target){
+    document.getElementById('dailyTitle').textContent="You've completed everything! 🎉";
+    document.getElementById('dailyBtn').textContent="Review from start →";
+    document.getElementById('dailyBtn').onclick=()=>openLesson(0,0);
+    return;
+  }
+  const ui=unitIndexOf(target.id);
+  const li=UNITS[ui].lessons.findIndex(l=>l.id===target.id);
+  document.getElementById('dailyTitle').textContent=target.id+' · '+target.name;
+  document.getElementById('dailyBtn').textContent="Start lesson →";
+  document.getElementById('dailyBtn').onclick=()=>openLesson(ui,li);
+}
+
+/* ---------- BUILD HOME ---------- */
+function buildHome(){
+  const grid=document.getElementById('unitGrid');
+  grid.innerHTML='';
+  UNITS.forEach((u,ui)=>{
+    const col=COLORS[ui];
+    const done=u.lessons.filter(l=>state.done[l.id]).length;
+    const pct=Math.round(done/u.lessons.length*100);
+    const card=document.createElement('div');
+    card.className='unit-card'+(done===u.lessons.length?' complete':'');
+    card.dataset.search=(u.title+' '+u.lessons.map(l=>l.name+' '+l.grammarTopic+' '+l.vocabTopic).join(' ')).toLowerCase();
+    card.onclick=()=>openLesson(ui,0);
+    card.innerHTML=`
+      <div class="bar" style="background:${col}"></div>
+      <div class="tick">✓</div>
+      <div class="body">
+        <div class="uid" style="color:${col}">Unit ${u.id}</div>
+        <h3>${u.title}</h3>
+        <div class="lessons">${u.lessons.map(l=>l.id+' · '+l.name).join('<br>')}</div>
+        <div class="meter"><i style="width:${pct}%;background:${col}"></i></div>
+        <div class="meter-lbl">${done} of ${u.lessons.length} lessons complete</div>
+      </div>`;
+    grid.appendChild(card);
+  });
+  updateStats(); setDaily();
+}
+
+function filterUnits(q){
+  q=q.trim().toLowerCase();
+  let shown=0;
+  document.querySelectorAll('.unit-card').forEach(c=>{
+    const hit=!q||c.dataset.search.includes(q);
+    c.classList.toggle('hidden',!hit);
+    if(hit)shown++;
+  });
+  document.getElementById('emptyMsg').style.display=shown?'none':'block';
+}
+
+/* ---------- NAVIGATION ---------- */
+function openLesson(ui,li){
+  cur={u:ui,l:li,tab:'vocab',fcIndex:0};
+  document.getElementById('home').classList.remove('active');
+  document.getElementById('lesson').classList.add('active');
+  renderLessonShell(); window.scrollTo(0,0);
+}
+function goHome(){
+  document.getElementById('lesson').classList.remove('active');
+  document.getElementById('home').classList.add('active');
+  buildHome(); window.scrollTo(0,0);
+}
+
+function renderLessonShell(){
+  const u=UNITS[cur.u],l=u.lessons[cur.l],col=COLORS[cur.u];
+  const badge=document.getElementById('lhBadge');
+  badge.style.background=col; badge.textContent='UNIT '+u.id+' — '+u.title.toUpperCase();
+  document.getElementById('lhTitle').textContent=l.name;
+
+  const sb=document.getElementById('subBtns'); sb.innerHTML='';
+  u.lessons.forEach((ls,i)=>{
+    const b=document.createElement('button');
+    b.className='sub-btn'+(i===cur.l?' on':'');
+    b.textContent=ls.id+' · '+ls.name;
+    b.onclick=()=>{cur.l=i;cur.tab='vocab';cur.fcIndex=0;renderLessonShell();};
+    sb.appendChild(b);
+  });
+  // Unit test button
+  const tb2=document.createElement('button');
+  tb2.className='sub-btn test-btn';
+  const tdone=state.unitTest&&state.unitTest[u.id]!==undefined;
+  tb2.innerHTML='📝 Unit '+u.id+' Test'+(tdone?' ✓':'');
+  tb2.onclick=()=>openUnitTest(u.id);
+  sb.appendChild(tb2);
+
+  const tabs=[
+    {id:'vocab',t:'Vocabulary',s:l.vocabTopic},
+    {id:'game',t:'Word Game',s:'Match & learn'},
+    {id:'phrases',t:'Phrases',s:(PHRASES[l.id]?PHRASES[l.id].title:'Useful language')},
+    {id:'grammar',t:'Grammar',s:l.grammarTopic},
+    {id:'bank',t:'Grammar Bank',s:'In depth'},
+    {id:'pron',t:'Pronunciation',s:l.pronTopic},
+    {id:'reading',t:'Reading',s:(READING[l.id]?READING[l.id].title:'Short text')},
+    {id:'listening',t:'Listening',s:'Listen & answer'},
+    {id:'speaking',t:'Speaking',s:'Discuss & role-play'},
+    {id:'writing',t:'Writing',s:'Task & model'}
+  ];
+  const tb=document.getElementById('tabBtns'); tb.innerHTML='';
+  tabs.forEach(t=>{
+    const b=document.createElement('button');
+    b.className='tab'+(t.id===cur.tab?' on':'');
+    b.innerHTML=`<div class="t">${t.t}</div><div class="s">${t.s}</div>`;
+    b.onclick=()=>{cur.tab=t.id;renderLessonShell();};
+    tb.appendChild(b);
+  });
+  renderContent();
+}
+
+/* ---------- CONTENT ---------- */
+/* merge base content with the expansion packs */
+function fullVocab(l){return (EXTRA_VOCAB[l.id]?l.vocab.concat(EXTRA_VOCAB[l.id]):l.vocab);}
+function fullQuiz(l){return (EXTRA_QUIZ[l.id]?l.quiz.concat(EXTRA_QUIZ[l.id]):l.quiz);}
+
+function renderContent(){
+  const l=UNITS[cur.u].lessons[cur.l];
+  const c=document.getElementById('lessonContent');
+  if(cur.tab==='vocab'){c.innerHTML=vocabHTML(l);wireFlashcard(l);}
+  else if(cur.tab==='game'){c.innerHTML='<div id="gameRoot"></div>';buildMatchGame(l);}
+  else if(cur.tab==='phrases')c.innerHTML=phrasesHTML(l);
+  else if(cur.tab==='grammar')c.innerHTML=grammarHTML(l);
+  else if(cur.tab==='bank')c.innerHTML=bankHTML(l);
+  else if(cur.tab==='pron')c.innerHTML=pronHTML(l);
+  else if(cur.tab==='reading')c.innerHTML=readingHTML(l);
+  else if(cur.tab==='listening')c.innerHTML=listeningHTML(l);
+  else if(cur.tab==='speaking')c.innerHTML=speakingHTML(l);
+  else if(cur.tab==='writing')c.innerHTML=writingHTML(l);
+  appendCompleteBtn(c,l);
+}
+
+/* ----- USEFUL PHRASES ----- */
+function phrasesHTML(l){
+  const p=PHRASES[l.id];
+  if(!p)return `<div class="rule">Phrases coming soon.</div>`;
+  let h=`<div class="comp-head">${p.title}</div><div class="phrase-list">`;
+  p.items.forEach((s,i)=>{
+    h+=`<button class="phrase" onclick="speak(this.dataset.t)" data-t="${s.replace(/"/g,'&quot;')}">
+         <span>${s}</span><span class="phrase-spk">🔊</span></button>`;
+  });
+  h+=`</div><div class="listen-note" style="text-align:center;margin-top:16px;">Tap any phrase to hear it. Try saying it aloud after.</div>`;
+  return h;
+}
+
+/* ----- SPEAKING ----- */
+function speakingHTML(l){
+  const s=SPEAKING[l.id];
+  if(!s)return `<div class="rule">Speaking coming soon.</div>`;
+  let h=`<div class="comp-head">Discussion questions</div><div class="disc-list">`;
+  s.questions.forEach((q,i)=>{h+=`<div class="disc"><span class="disc-n">${i+1}</span><span>${q}</span></div>`;});
+  h+=`</div>`;
+  h+=`<div class="roleplay"><div class="rp-tag">🎭 Role-play</div><p>${s.roleplay}</p></div>`;
+  h+=`<div class="comp-head" style="margin-top:28px;">Useful phrases</div><div class="phrase-list">`;
+  s.phrases.forEach(p=>{h+=`<button class="phrase" onclick="speak(this.dataset.t)" data-t="${p.replace(/"/g,'&quot;')}"><span>${p}</span><span class="phrase-spk">🔊</span></button>`;});
+  h+=`</div><div class="listen-note" style="text-align:center;margin-top:14px;">Speak your answers aloud — there are no wrong answers here.</div>`;
+  return h;
+}
+
+/* ----- WRITING ----- */
+function writingHTML(l){
+  const w=WRITING[l.id];
+  if(!w)return `<div class="rule">Writing coming soon.</div>`;
+  let h=`<div class="task-box"><div class="task-tag">✍️ Your task</div><p>${w.task}</p></div>`;
+  h+=`<div class="comp-head">Useful language</div><div class="phrase-list">`;
+  w.phrases.forEach(p=>{h+=`<button class="phrase" onclick="speak(this.dataset.t)" data-t="${p.replace(/"/g,'&quot;')}"><span>${p}</span><span class="phrase-spk">🔊</span></button>`;});
+  h+=`</div>`;
+  h+=`<div class="model-toggle-wrap"><button class="model-toggle" onclick="this.nextElementSibling.classList.toggle('show');this.textContent=this.nextElementSibling.classList.contains('show')?'Hide model answer':'Show a model answer'">Show a model answer</button>
+      <div class="model-box"><div class="model-tag">Model answer</div><p>${w.model}</p>
+      <button class="read-aloud" style="margin-top:12px;" onclick="speak(this.dataset.t)" data-t="${w.model.replace(/"/g,'&quot;')}">🔊 Read aloud</button></div></div>`;
+  h+=`<div class="listen-note" style="text-align:center;margin-top:18px;">Write your own version first, then compare it with the model.</div>`;
+  return h;
+}
+
+/* ----- GRAMMAR BANK (in-depth) ----- */
+function bankHTML(l){
+  const b=GRAMMAR_BANK[l.id];
+  if(!b)return `<div class="rule">In-depth notes coming soon.</div>`;
+  let h=`<div class="bank-title">${b.topic}</div>`;
+  h+=`<div class="bank-sec"><div class="bank-label">Form</div><p>${b.form}</p></div>`;
+  h+=`<div class="bank-sec"><div class="bank-label">When we use it</div><ul class="bank-list">`;
+  b.use.forEach(u=>{h+=`<li>${u}</li>`;});
+  h+=`</ul></div>`;
+  h+=`<div class="bank-sec"><div class="bank-label">Examples</div><div class="bank-examples">`;
+  b.examples.forEach(e=>{h+=`<button class="bank-ex" onclick="speak(this.dataset.t)" data-t="${e.replace(/"/g,'&quot;')}">${e} <span class="phrase-spk">🔊</span></button>`;});
+  h+=`</div></div>`;
+  h+=`<div class="bank-mistake"><div class="bank-label" style="color:var(--red)">Common mistake</div><p>${b.mistake}</p></div>`;
+  return h;
+}
+
+/* ----- UNIT TEST ----- */
+const utAnswered={};
+function openUnitTest(uid){
+  document.getElementById('lhTitle').textContent='Unit '+uid+' — Review Test';
+  document.querySelectorAll('.sub-btn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('tabBtns').innerHTML='';
+  utAnswered[uid]={};
+  const qs=UNIT_TESTS[uid];
+  const c=document.getElementById('lessonContent');
+  let h=`<div class="rule">Answer all ${qs.length} questions. Your best score is saved. This test mixes grammar, vocabulary and useful language from both lessons in this unit.</div>`;
+  qs.forEach((q,qi)=>{
+    h+=`<div class="q"><div class="qt">${qi+1}. ${q.q}</div><div class="opts">`;
+    q.o.forEach((opt,oi)=>{
+      h+=`<button class="opt" onclick="utAnswer(${uid},${qi},${oi},${q.a})" data-uq="${qi}" data-uo="${oi}">${opt}</button>`;
+    });
+    h+=`</div></div>`;
+  });
+  h+=`<div class="score" id="utScore" style="display:none"></div>`;
+  c.innerHTML=h;
+  window.scrollTo(0,0);
+}
+function utAnswer(uid,qi,oi,correct){
+  utAnswered[uid]=utAnswered[uid]||{};
+  if(utAnswered[uid][qi]!==undefined)return;
+  utAnswered[uid][qi]={p:oi,c:correct};
+  document.querySelectorAll('.opt[data-uq="'+qi+'"]').forEach(btn=>{
+    const o=+btn.dataset.uo;btn.disabled=true;
+    if(o===correct)btn.classList.add('correct');
+    else if(o===oi)btn.classList.add('wrong');
+  });
+  const total=UNIT_TESTS[uid].length;
+  if(Object.keys(utAnswered[uid]).length===total){
+    const score=Object.values(utAnswered[uid]).filter(a=>a.p===a.c).length;
+    state.unitTest=state.unitTest||{};
+    if(state.unitTest[uid]===undefined||score>state.unitTest[uid]){state.unitTest[uid]=score;saveState();}
+    const box=document.getElementById('utScore');
+    box.style.display='block';
+    const pct=Math.round(score/total*100);
+    box.innerHTML='Unit '+uid+' Test: '+score+' / '+total+' ('+pct+'%) '+
+      (score===total?'— perfect! 🏆':(pct>=70?'— well done! 👍':'— keep reviewing 📚'))+
+      '<br><button class="retry-btn" onclick="openUnitTest('+uid+')">Try again</button>';
+    if(score===total)showToast('🏆 Perfect unit test!');
+  }
+}
+
+function vocabHTML(l){
+  return `
+   <div class="fc-wrap" id="fcWrap"><div class="fc-inner">
+     <div class="fc-face fc-front"><div class="w" id="fcWord"></div><div class="hint">tap to flip</div></div>
+     <div class="fc-face fc-back"><div class="pos" id="fcPos"></div><div class="ex" id="fcEx"></div></div>
+   </div></div>
+   <button class="listen-mini" id="fcListen">🔊 listen</button>
+   <div class="fc-nav">
+     <button class="navbtn" id="fcPrev">‹</button>
+     <span class="counter"><span id="fcNum">1</span> / ${fullVocab(l).length}</span>
+     <button class="navbtn" id="fcNext">›</button>
+   </div>`;
+}
+function wireFlashcard(l){
+  const V=fullVocab(l);
+  const wrap=document.getElementById('fcWrap');
+  const render=()=>{
+    const card=V[cur.fcIndex];
+    document.getElementById('fcWord').textContent=card.w;
+    document.getElementById('fcPos').textContent=card.d;
+    document.getElementById('fcEx').textContent='"'+card.ex+'"';
+    document.getElementById('fcNum').textContent=cur.fcIndex+1;
+    wrap.classList.remove('flip');
+  };
+  wrap.onclick=()=>wrap.classList.toggle('flip');
+  document.getElementById('fcListen').onclick=e=>{e.stopPropagation();speak(V[cur.fcIndex].w);};
+  document.getElementById('fcPrev').onclick=e=>{e.stopPropagation();cur.fcIndex=(cur.fcIndex-1+V.length)%V.length;render();};
+  document.getElementById('fcNext').onclick=e=>{e.stopPropagation();cur.fcIndex=(cur.fcIndex+1)%V.length;render();};
+  render();
+}
+
+/* ----- WORD MATCH GAME ----- */
+let gameSel={col:null,idx:null};
+function buildMatchGame(l){
+  const root=document.getElementById('gameRoot');
+  const pool=shuffle(fullVocab(l)).slice(0,6); // pick 6 for a playable round
+  const items=pool.map((v,i)=>({i,w:v.w,d:v.ex.replace(v.w,'____')}));
+  // we match word -> its example sentence (with blank) to reinforce usage
+  const left=items.map(x=>({i:x.i,text:x.w}));
+  const right=shuffle(items.map(x=>({i:x.i,text:x.d})));
+  gameSel={col:null,idx:null};
+  let matched=0;
+  root.innerHTML=`
+    <div class="game-intro">Match each word on the left to the sentence it completes on the right.</div>
+    <div class="match-grid">
+      <div class="match-col" id="colL">${left.map(x=>`<button class="match-item" data-i="${x.i}" data-side="L">${x.text}</button>`).join('')}</div>
+      <div class="match-col" id="colR">${right.map(x=>`<button class="match-item" data-i="${x.i}" data-side="R">${x.text}</button>`).join('')}</div>
+    </div>
+    <div class="game-status" id="gameStatus">0 / ${left.length} matched</div>`;
+  root.querySelectorAll('.match-item').forEach(btn=>{
+    btn.onclick=()=>{
+      if(btn.classList.contains('matched'))return;
+      const side=btn.dataset.side,idx=+btn.dataset.i;
+      if(!gameSel.btn){gameSel={btn,side,idx};btn.classList.add('sel');return;}
+      if(gameSel.side===side){gameSel.btn.classList.remove('sel');gameSel={btn,side,idx};btn.classList.add('sel');return;}
+      // attempt match
+      if(gameSel.idx===idx){
+        gameSel.btn.classList.remove('sel');gameSel.btn.classList.add('matched');btn.classList.add('matched');
+        matched++;
+        document.getElementById('gameStatus').textContent=matched+' / '+left.length+' matched';
+        if(matched===left.length){
+          document.getElementById('gameStatus').innerHTML='🎉 All matched! Great work.';
+          showToast('🎮 Word game complete!');
+        }
+      }else{
+        const wrongBtn=gameSel.btn;btn.classList.add('miss');wrongBtn.classList.add('miss');
+        setTimeout(()=>{btn.classList.remove('miss','sel');wrongBtn.classList.remove('miss','sel');},350);
+      }
+      gameSel={};
+    };
+  });
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ----- GRAMMAR with explanations ----- */
+const grammarAnswered={};
+function grammarHTML(l){
+  const Q=fullQuiz(l);
+  let h=`<div class="rule">${l.rule}</div>`;
+  Q.forEach((q,qi)=>{
+    h+=`<div class="q"><div class="qt">${qi+1}. ${q.q}</div><div class="opts">`;
+    q.o.forEach((opt,oi)=>{
+      h+=`<button class="opt" onclick="gAnswer(${qi},${oi})" data-q="${qi}" data-o="${oi}">${opt}</button>`;
+    });
+    h+=`</div><div class="explain" id="exp-${qi}"></div></div>`;
+  });
+  h+=`<div class="score" id="scoreBox" style="display:none"></div>`;
+  return h;
+}
+function gAnswer(qi,oi){
+  const l=UNITS[cur.u].lessons[cur.l];
+  const key=l.id;
+  grammarAnswered[key]=grammarAnswered[key]||{};
+  if(grammarAnswered[key][qi]!==undefined)return;
+  grammarAnswered[key][qi]=oi;
+  const Q=fullQuiz(l);
+  const q=Q[qi],correct=q.a;
+  document.querySelectorAll('.opt[data-q="'+qi+'"]').forEach(btn=>{
+    const o=+btn.dataset.o;btn.disabled=true;
+    if(o===correct)btn.classList.add('correct');
+    else if(o===oi)btn.classList.add('wrong');
+  });
+  // explanation
+  const exp=document.getElementById('exp-'+qi);
+  const right=q.o[correct];
+  let msg=(oi===correct?'<b>Correct!</b> ':'<b>Not quite.</b> ')+
+          'The right answer is <b>“'+right+'”</b>. ';
+  msg+=q.why?q.why:'Look back at the rule above to see why.';
+  exp.innerHTML=msg; exp.classList.add('show');
+  // scoring
+  if(Object.keys(grammarAnswered[key]).length===Q.length){
+    const score=Q.filter((qq,i)=>grammarAnswered[key][i]===qq.a).length;
+    state.best=state.best||{};
+    const bk=l.id+'-grammar';
+    if(!state.best[bk]||score>state.best[bk]){state.best[bk]=score;saveState();updateStats();}
+    const box=document.getElementById('scoreBox');
+    box.style.display='block';
+    box.textContent='Score: '+score+' / '+Q.length+(score===Q.length?' — perfect! 🎉':' — review the rule and try again');
+    if(score===Q.length)showToast('💯 Perfect grammar score!');
+  }
+}
+
+/* ----- PRONUNCIATION ----- */
+function pronHTML(l){
+  let h=`<div class="pron-grid">`;
+  l.pron.forEach(p=>{
+    h+=`<button class="pron" onclick="speakPron(this,'${p.w.replace(/'/g,"\\'")}')">
+         <div class="pw">${p.w} 🔊</div><div class="ps">${p.s}</div><div class="pc">${p.c}</div></button>`;
+  });
+  return h+`</div>`;
+}
+function speakPron(el,word){
+  document.querySelectorAll('.pron').forEach(p=>p.classList.remove('on'));
+  el.classList.add('on');speak(word,()=>el.classList.remove('on'));
+}
+
+/* ----- READING ----- */
+function readingHTML(l){
+  const r=READING[l.id];if(!r)return `<div class="rule">Reading coming soon.</div>`;
+  let h=`<div class="passage">
+    <div class="passage-head"><h3 class="passage-title">${r.title}</h3>
+      <button class="read-aloud" onclick="speak(this.dataset.t)" data-t="${r.text.replace(/"/g,'&quot;')}">🔊 Read aloud</button></div>
+    <p class="passage-body">${r.text}</p></div>
+    <div class="comp-head">Comprehension</div>`;
+  return h+compHTML(r.q,'r');
+}
+
+/* ----- LISTENING ----- */
+function listeningHTML(l){
+  const li=LISTENING[l.id];if(!li)return `<div class="rule">Listening coming soon.</div>`;
+  let h=`<div class="listen-box">
+    <div class="listen-intro">${li.intro}</div>
+    <button class="listen-play" onclick="speak(this.dataset.t)" data-t="${li.script.replace(/"/g,'&quot;')}">▶ Play audio</button>
+    <div class="listen-note">Listen first, then answer. Replay as often as you like.</div>
+    <button class="script-toggle" onclick="document.getElementById('scriptBox').classList.toggle('show')">Show / hide transcript</button>
+    <div class="script-box" id="scriptBox">${li.script}</div></div>
+    <div class="comp-head">Comprehension</div>`;
+  return h+compHTML(li.q,'l');
+}
+
+/* ----- shared comprehension ----- */
+const compAnswered={};
+function compHTML(qs,prefix){
+  let h='';
+  qs.forEach((q,qi)=>{
+    h+=`<div class="q"><div class="qt">${qi+1}. ${q.q}</div><div class="opts">`;
+    q.o.forEach((opt,oi)=>{
+      h+=`<button class="opt" onclick="cAnswer('${prefix}',${qi},${oi},${q.a})" data-cq="${prefix}-${qi}" data-co="${oi}">${opt}</button>`;
+    });
+    h+=`</div></div>`;
+  });
+  return h+`<div class="score" id="cScore-${prefix}" style="display:none"></div>`;
+}
+function cAnswer(prefix,qi,oi,correct){
+  const id=UNITS[cur.u].lessons[cur.l].id;
+  const key=id+'-'+prefix;
+  compAnswered[key]=compAnswered[key]||{};
+  if(compAnswered[key][qi]!==undefined)return;
+  compAnswered[key][qi]={p:oi,c:correct};
+  document.querySelectorAll('.opt[data-cq="'+prefix+'-'+qi+'"]').forEach(btn=>{
+    const o=+btn.dataset.co;btn.disabled=true;
+    if(o===correct)btn.classList.add('correct');
+    else if(o===oi)btn.classList.add('wrong');
+  });
+  const total=(prefix==='r'?READING:LISTENING)[id].q.length;
+  if(Object.keys(compAnswered[key]).length===total){
+    const score=Object.values(compAnswered[key]).filter(a=>a.p===a.c).length;
+    const box=document.getElementById('cScore-'+prefix);
+    box.style.display='block';
+    box.textContent='Score: '+score+' / '+total+(score===total?' — well understood! 🎉':' — try reading/listening again');
+  }
+}
+
+/* ----- COMPLETE BUTTON ----- */
+function appendCompleteBtn(container,l){
+  const btn=document.createElement('button');
+  const done=state.done[l.id];
+  btn.className='complete-btn'+(done?' done':'');
+  btn.textContent=done?'✓ Lesson completed':'Mark this lesson as complete';
+  btn.onclick=()=>{
+    if(state.done[l.id])return;
+    state.done[l.id]=true;touchStreak();saveState();
+    btn.className='complete-btn done';btn.textContent='✓ Lesson completed';
+    updateStats();
+    showToast('✓ Lesson saved — streak: '+state.streak+' day'+(state.streak===1?'':'s'));
+    checkNewAchievements();
+  };
+  container.appendChild(btn);
+}
+
+/* ----- TOAST + ACHIEVEMENT POP ----- */
+let toastTimer=null;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2600);
+}
+let prevAch=new Set();
+function checkNewAchievements(){
+  ACHS.forEach(a=>{
+    if(a.test()&&!prevAch.has(a.id)){prevAch.add(a.id);setTimeout(()=>showToast(a.emo+' Achievement: '+a.label),900);}
+  });
+}
+
+/* ----- SPEECH ----- */
+function speak(text,onend){
+  try{
+    const clean=text.replace(/[↗↘]/g,'').replace(/&quot;/g,'"').replace(/____/g,'blank').replace(/[A-Z]{2,}/g,m=>m.toLowerCase());
+    const u=new SpeechSynthesisUtterance(clean);
+    u.lang='en-GB';u.rate=0.9;if(onend)u.onend=onend;
+    window.speechSynthesis.cancel();window.speechSynthesis.speak(u);
+  }catch(e){if(onend)onend();}
+}
+
+/* ----- THEME ----- */
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  document.getElementById('themeBtn').textContent=t==='dark'?'☀️':'🌙';
+  try{localStorage.setItem('englishflow_theme',t);}catch(e){}
+}
+document.getElementById('themeBtn').onclick=()=>{
+  const cur=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+  applyTheme(cur);
+};
+
+/* ----- RESET ----- */
+function resetProgress(){
+  if(!confirm('Reset all progress, streak and achievements? This cannot be undone.'))return;
+  state={done:{},streak:0,lastDay:null,best:{}};prevAch=new Set();saveState();buildHome();
+  showToast('Progress reset.');
+}
+
+/* ---------- INIT ---------- */
+loadState();
+ACHS.forEach(a=>{if(a.test())prevAch.add(a.id);});
+let savedTheme='light';try{savedTheme=localStorage.getItem('englishflow_theme')||'light';}catch(e){}
+applyTheme(savedTheme);
+buildHome();
+</script>
+</body>
+</html>
